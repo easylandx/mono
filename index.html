@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mono: one curated object every 24 hours, crowd-voted by duel</title>
+<meta name="description" content="One object a day, chosen by duel. A simulated store: free to play.">
+<link rel="canonical" href="https://easylandx.github.io/mono/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mono"><meta property="og:url" content="https://easylandx.github.io/mono/">
+<meta property="og:title" content="Mono: one curated object every 24 hours"><meta property="og:description" content="Today one object. Tomorrow, you pick it by duel. A simulated store: free to play.">
+<meta property="og:image" content="https://easylandx.github.io/mono/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://easylandx.github.io/mono/og.png">
+<link rel="manifest" href="mono.webmanifest"><meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mono">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fff;--k:#000;--c:#1F35FF;--g:#6B6B6B;--s:#EDEDEB;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--w);color:var(--k);font:400 16px/1.45 "Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a{color:inherit}
+.link{text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}.link:hover{color:var(--c)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1440px;margin:0 auto}
+.btn{background:var(--k);color:var(--w);padding:16px 22px;font-weight:700;text-align:left;border:2px solid var(--k);transition:background .15s}
+.btn:hover{background:var(--w);color:var(--k)}.btn:disabled{background:var(--s);border-color:var(--s);color:var(--g);cursor:default}
+.btn.ghost{background:var(--w);color:var(--k)}.btn.ghost:hover{background:var(--k);color:var(--w)}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:16px 40px;align-items:end;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:12px;border-bottom:3px solid var(--k)}
+.logo{font-size:clamp(38px,5vw,64px);font-weight:700;letter-spacing:-.055em;line-height:.85}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.week div{border-top:6px solid var(--s);padding-top:5px;font-size:12px;line-height:1.2;color:var(--g)}
+.week b{display:block;font-weight:700}
+.week .now{border-color:var(--k);color:var(--k)}
+.tools{display:flex;gap:16px;align-items:center;font-size:14px;white-space:nowrap}
+.tools button{padding:2px 0}.tools [aria-pressed=true]{font-weight:700;border-bottom:3px solid var(--k)}
+.q{width:30px;height:30px;border-radius:50%;border:2px solid var(--k);font-weight:700}
+.top-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"when side" "title side";grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,80px);padding:22px 0 24px}
+.when{grid-area:when;font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:-.01em}
+.side{grid-area:side;min-width:0}
+.ask{border:3px solid var(--k);padding:12px 14px;margin-top:12px}.ask h3{margin-bottom:4px}
+.clock{font-size:clamp(30px,4vw,52px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.clock{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.clock small{font-size:14px;font-weight:400;letter-spacing:0}
+h1{grid-area:title;align-self:end;font-size:clamp(44px,6.2vw,92px);font-weight:700;letter-spacing:-.05em;line-height:.94;margin-top:20px;overflow-wrap:break-word;hyphens:auto;text-wrap:balance}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start}
+.plate{position:relative;aspect-ratio:1;max-width:max(320px,76vh);display:grid;place-items:center;background:var(--w)}
+.ph{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:var(--s)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.18);opacity:0;transition:opacity .4s}
+.ph img.in{opacity:1}.ph span{padding:12px;font-weight:700;letter-spacing:-.03em;font-size:clamp(18px,3vw,34px);line-height:1;text-align:center;color:#9a9a97}
+.plate.dark .ph{background:#1b1a18}.plate.dark img{filter:grayscale(1) contrast(1.4) brightness(.88)}
+.plate.dark .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 36% 30%,transparent 15%,rgba(0,0,0,.82) 78%)}
+.credit{font-size:11px;color:var(--g);margin-top:6px;min-height:16px;overflow-wrap:anywhere}
+.buy{display:flex;flex-direction:column;gap:20px}
+.brand{font-weight:700}.lead{font-size:22px;line-height:1.3;letter-spacing:-.01em;max-width:26ch}
+.price{display:flex;align-items:baseline;gap:14px;font-variant-numeric:tabular-nums}
+.price b{font-size:clamp(64px,8vw,112px);letter-spacing:-.055em;line-height:.9}
+.price s{color:var(--g);font-size:24px}
+.bar{height:26px;background:var(--s);position:relative}
+.bar i{display:block;height:100%;background:var(--c);transition:width .8s}
+.bar em{position:absolute;top:0;bottom:0;width:2px;background:var(--w)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;font-size:13px;color:var(--g)}
+.tiers div:nth-child(2){text-align:center}.tiers div:nth-child(3){text-align:right}
+.tiers b{display:block;font-size:18px}.tiers .on{color:var(--k)}.tiers .on b::before{content:"";display:inline-block;width:9px;height:9px;background:var(--c);margin-right:6px}
+.acts{display:grid;gap:8px}.acts .btn{font-size:20px;padding:20px 22px}
+.row{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.hook{margin-top:clamp(40px,7vw,96px);border-top:3px solid var(--k);padding-top:20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,80px);align-items:center}
+h2{font-size:clamp(28px,4vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.hook p{margin-top:12px;max-width:46ch}
+.vu{display:flex;flex-direction:column;align-items:center;gap:14px}.hook svg{width:100%;height:auto;max-height:220px}
+.big{font-size:clamp(30px,5vw,68px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.needle{transform-origin:150px 150px;transform:rotate(-42deg);transition:transform .09s}
+.floor{margin-top:clamp(40px,7vw,96px);border-top:1px solid var(--k);padding-top:20px}
+#chat{height:92px;overflow-y:auto;font-size:14px;overflow-wrap:anywhere}#chat div{padding:3px 0}#chat .me{font-weight:700}#chat .host{border-left:4px solid var(--k);padding-left:8px;margin:4px 0}
+#typing{font-size:12px;color:var(--g);min-height:18px}
+.line{display:flex;gap:8px}.line input,.f input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--k);border-radius:0;padding:10px 0;background:none;font-size:16px}
+.line .btn{padding:10px 18px}
+.floor p{max-width:60ch}.rv{border-top:1px solid var(--s);padding:10px 0;font-size:14px}
+/* duel */
+.arena{margin-top:clamp(56px,9vw,140px);background:var(--k);color:var(--w);padding:clamp(36px,6vw,80px) 0}
+.ahead{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
+.ahead p{margin-top:10px;max-width:52ch;color:#bbb}
+.track{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:28px 0 8px}
+.track i{height:6px;background:#333}.track i.done{background:var(--w)}.track i.cur{background:var(--c)}
+.track i:nth-child(8),.track i:nth-child(12),.track i:nth-child(14){margin-right:10px}
+.round{font-size:14px;color:#bbb;margin-bottom:16px}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,24px);touch-action:pan-y;position:relative;max-width:max(600px,108vh);user-select:none;-webkit-user-select:none}
+.duel img{-webkit-user-drag:none;pointer-events:none}
+.or{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--k);border:2px solid var(--w);display:grid;place-items:center;font-weight:700;z-index:2;pointer-events:none}
+.card{background:var(--w);color:var(--k);text-align:left;padding:clamp(8px,1.5vw,18px);display:flex;flex-direction:column;gap:8px;border:4px solid var(--w);min-width:0}
+.card:hover:not(:disabled){border-color:var(--c)}.card:disabled{cursor:default;color:var(--k)}
+.card .ph{aspect-ratio:1;height:auto}
+.card strong{font-size:clamp(16px,2.4vw,30px);letter-spacing:-.025em;line-height:1.05;overflow-wrap:break-word}
+.card small{font-size:13px;color:var(--g)}
+.vote{margin-top:auto;min-height:42px}.vote .bar{height:14px}.vote .bar i{width:0}.vote b{font-size:22px;font-variant-numeric:tabular-nums}
+.card.pick{border-color:var(--k);outline:4px solid var(--w)}
+.stamp{align-self:flex-start;border:3px solid var(--k);padding:2px 10px;font-weight:700;transform:rotate(-4deg)}
+.win{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:center}
+.win .ph{aspect-ratio:1;height:auto}.win .btn{border-color:var(--w);background:var(--w);color:var(--k)}.win .btn:hover{background:var(--k);color:var(--w)}
+.arena .link:hover{color:#aab4ff}
+footer{padding-top:32px;padding-bottom:calc(40px + env(safe-area-inset-bottom));font-size:14px;display:grid;gap:14px}
+footer .row{align-items:center}footer .fine{color:var(--g);max-width:70ch;font-size:13px}
+/* sheets */
+.ov{position:fixed;inset:0;background:rgba(255,255,255,.94);z-index:40;display:none;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.ov.on{display:block}
+.sheet{max-width:560px;margin:0 auto;background:var(--w);border:3px solid var(--k);padding:clamp(18px,4vw,36px);position:relative}
+.x{position:absolute;right:8px;top:6px;font-size:30px;line-height:1;width:40px;height:40px}
+.sheet h2{font-size:34px;margin:0 40px 14px 0}
+.sheet h3{margin-top:22px}
+.opt{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--s);cursor:pointer}.opt input{accent-color:var(--k);margin-top:4px}
+.f{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sum{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.sum.t{border-top:3px solid var(--k);font-weight:700;font-size:22px;margin-top:8px}
+.ord{border-top:3px solid var(--k);padding:12px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:10px 0;font-size:12px;color:var(--g)}.steps div{border-top:8px solid var(--s);padding-top:4px}.steps .on{border-color:var(--k);color:var(--k)}
+.rcpt{max-width:340px;margin:0 auto;background:var(--w);font:400 13px/1.5 "Courier Prime","Courier New",monospace;padding:26px 20px;border:1px solid #ccc;border-bottom:6px dotted #ccc}
+.rcpt .unit{font-size:22px;font-weight:700;text-align:center;margin:10px 0;white-space:nowrap}
+.rcpt hr{border:0;border-top:1px dashed var(--k);margin:10px 0}
+.rcpt .sum{padding:1px 0}.rcpt .end{text-align:center;font-weight:700}
+.rcpt svg{width:100%;height:44px;margin:8px 0 2px;display:block}
+.help p,.help li{margin:8px 0}.help ul{padding-left:18px}.help small{display:block;color:var(--g)}
+/* support */
+#cs{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;width:min(370px,calc(100vw - 24px));height:min(540px,78vh);background:var(--w);border:3px solid var(--k);display:none;flex-direction:column}
+#cs.on{display:flex}
+#cs .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--k);color:var(--w);font-weight:700}#cs .top button{color:var(--w);font-size:20px;padding:0 6px}
+#cm{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.mg{max-width:85%;padding:8px 11px;background:var(--s);align-self:flex-start;overflow-wrap:anywhere}.mg.u{background:var(--k);color:var(--w);align-self:flex-end}
+#cq{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px}#cq button{border:1px solid var(--k);padding:4px 8px;font-size:12px}
+#cs form{padding:10px 12px}#cs .note{font-size:11px;color:var(--g);text-align:center;padding-top:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--k);color:var(--w);padding:12px 18px;z-index:90;display:none;max-width:calc(100vw - 32px);text-align:center;border:1px solid var(--w)}
+@media(max-width:900px){
+ header{grid-template-columns:1fr auto}.week{grid-column:1/-1;order:3}
+ .hero,.hook,.win{grid-template-columns:minmax(0,1fr)}
+ .top-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"when" "side" "title"}.side{margin-top:10px}
+}
+@media(max-width:560px){
+ .week div{font-size:11px}.week span{display:none}.week .now span{display:block;position:absolute;left:var(--pad);margin-top:2px;font-size:13px}.week{padding-bottom:20px}
+ .tools{gap:10px}.or{width:40px;height:40px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body>*:not(#ov){display:none!important}#ov{position:static;display:block;padding:0}.sheet{border:0}.x,.noprint{display:none!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C32H6BV2R3');
+function ga(n,p){try{gtag('event',n,Object.assign({app:'mono'},p))}catch(e){}}
+</script>
+</head><body>
+<header class="wrap">
+ <div class="logo">Mono</div>
+ <div class="week" id="week"></div>
+ <div class="tools">
+  <button type="button" onclick="openOrders()" id="rcb"></button>
+  <span><button type="button" data-l="en" onclick="setLang('en')">EN</button> <button type="button" data-l="es" onclick="setLang('es')">ES</button></span>
+  <button type="button" class="q" onclick="openHelp()" id="hb">?</button>
+ </div>
+</header>
+<main id="main"></main>
+<footer class="wrap" id="foot"></footer>
+<div class="ov" id="ov" onclick="if(event.target==this)closeS()"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<div id="cs" role="dialog" aria-label="Iris"><div class="top"><span id="csn"></span><span><button type="button" onclick="CH=[];renderCS()" id="csr">↻</button><button type="button" onclick="toggleCS(false)" id="csx">×</button></span></div><div id="cm"></div><div id="cq"></div><div class="note" id="csd"></div><form class="line" onsubmit="event.preventDefault();sendCS($('#ci').value)"><input id="ci" maxlength="400" autocomplete="off"><button class="btn" id="css"></button></form></div>
+<div id="toast" role="status"></div>
+<script id="pmdata" type="application/json">{"version":1,"products":[{"id":0,"s":0,"b":"BRASS-01","n":"Brass rotary timer","ne":"Temporizador giratorio de latón","p":48,"q":"mechanical kitchen timer","q2":"timer","d":"Wind it, hear sixty minutes begin","de":"Dale cuerda y arrancan sesenta minutos","snd":"detent"},{"id":1,"s":0,"b":"DETENT","n":"Split-flap desk calendar","ne":"Calendario de láminas de sobremesa","p":89,"q":"flip calendar desk","q2":"flip clock","d":"The date turns over with a flap","de":"La fecha cambia con un aleteo","snd":"detent"},{"id":2,"s":0,"b":"WEIGHT-DEPT","n":"Solid tungsten paperweight","ne":"Pisapapeles de tungsteno macizo","p":72,"q":"tungsten cube","q2":"tungsten metal","d":"Small cube, startling weight","de":"Cubo pequeño, peso asombroso","snd":"detent"},{"id":3,"s":0,"b":"TALLY-LAB","n":"Mechanical tally counter","ne":"Contador mecánico manual","p":24,"q":"tally counter","q2":"hand counter","d":"One thumb press, one count","de":"Una pulsación, una cuenta","snd":"detent"},{"id":4,"s":0,"b":"MONO-MASS","n":"Cast-iron tape dispenser","ne":"Portacelo de hierro fundido","p":55,"q":"tape dispenser","q2":"adhesive tape","d":"Stays put while you pull","de":"Se queda quieto mientras tiras","snd":"detent"},{"id":5,"s":0,"b":"DETENT","n":"Rotating date stamp","ne":"Fechador giratorio","p":29,"q":"date stamp","q2":"rubber stamp","d":"Four dials, one firm print","de":"Cuatro ruedas, una huella firme","snd":"detent"},{"id":6,"s":0,"b":"WEIGHT-DEPT","n":"Glass dome paperweight","ne":"Pisapapeles de cúpula de vidrio","p":44,"q":"glass paperweight","q2":"paperweight","d":"A lens for the page beneath","de":"Una lente para la página de debajo","snd":"detent"},{"id":7,"s":0,"b":"BRASS-01","n":"Brass letter opener","ne":"Abrecartas de latón","p":32,"q":"letter opener brass","q2":"letter opener","d":"Opens the post in one pass","de":"Abre el correo de una pasada","snd":"detent"},{"id":8,"s":0,"b":"MONO-MASS","n":"Hand-crank pencil sharpener","ne":"Sacapuntas de manivela","p":38,"q":"crank pencil sharpener","q2":"pencil sharpener","d":"A perfect point in nine turns","de":"Punta perfecta en nueve vueltas","snd":"detent"},{"id":9,"s":0,"b":"TALLY-LAB","n":"Wooden abacus","ne":"Ábaco de madera","p":36,"q":"abacus","q2":"soroban","d":"Arithmetic you can hear","de":"Aritmética que se oye","snd":"detent"},{"id":10,"s":0,"b":"DETENT","n":"Pendulum desk metronome","ne":"Metrónomo de péndulo","p":64,"q":"mechanical metronome","q2":"metronome","d":"Sets the pace of the afternoon","de":"Marca el ritmo de la tarde","snd":"detent"},{"id":11,"s":0,"b":"BRASS-01","n":"Newton's cradle","ne":"Péndulo de Newton","p":34,"q":"Newton's cradle","q2":"newton pendulum","d":"Five spheres in conversation","de":"Cinco esferas en conversación","snd":"detent"},{"id":12,"s":0,"b":"MONO-MASS","n":"Steel desk stapler","ne":"Grapadora de acero","p":27,"q":"vintage stapler","q2":"stapler","d":"A decisive clunk","de":"Un golpe decidido","snd":"detent"},{"id":13,"s":0,"b":"WEIGHT-DEPT","n":"Machined hole punch","ne":"Taladradora de papel mecanizada","p":31,"q":"hole punch","q2":"paper punch","d":"Two clean circles","de":"Dos círculos limpios","snd":"punch"},{"id":14,"s":0,"b":"TALLY-LAB","n":"Brass slide rule","ne":"Regla de cálculo","p":58,"q":"slide rule","q2":"calculating rule","d":"Multiplication by sliding","de":"Multiplicar deslizando","snd":"detent"},{"id":15,"s":0,"b":"BRASS-01","n":"Perpetual brass calendar","ne":"Calendario perpetuo de latón","p":52,"q":"perpetual calendar","q2":"calendar brass","d":"Good for any year","de":"Sirve para cualquier año","snd":"detent"},{"id":16,"s":1,"b":"POCKET-SPEC","n":"Titanium pry-bar multi-tool","ne":"Multiherramienta palanca de titanio","p":46,"q":"multi-tool","q2":"multitool","d":"Pries, scrapes and opens bottles","de":"Apalanca, rasca y abre botellas","snd":"snick","mm":85},{"id":17,"s":1,"b":"KNURL-CO","n":"Knurled copper bolt-action pen","ne":"Bolígrafo de cerrojo en cobre moleteado","p":68,"q":"bolt action pen","q2":"ballpoint pen metal","d":"The bolt locks with a crisp snick","de":"El cerrojo encaja con un chasquido","snd":"snick","mm":130},{"id":18,"s":1,"b":"CU-29","n":"Miniature brass oil lighter","ne":"Mini mechero de gasolina de latón","p":34,"q":"brass lighter","q2":"petrol lighter","d":"A lid with a clear voice","de":"Una tapa con voz propia","snd":"snick","mm":42},{"id":19,"s":1,"b":"SLIM-RIG","n":"Credit-card Fresnel magnifier","ne":"Lupa Fresnel tamaño tarjeta","p":16,"q":"Fresnel lens magnifier","q2":"magnifying glass","d":"Flat, light, always readable","de":"Plana, ligera y siempre útil","snd":"snick","mm":86},{"id":20,"s":1,"b":"CARRY-ONE","n":"Anodized aluminium capsule","ne":"Cápsula de aluminio anodizado","p":22,"q":"pill capsule keychain","q2":"aluminium container","d":"Watertight twist thread","de":"Rosca estanca","snd":"snick","mm":55},{"id":21,"s":1,"b":"POCKET-SPEC","n":"Folding pocket knife","ne":"Navaja plegable de bolsillo","p":59,"q":"pocket knife","q2":"folding knife","d":"Slim handle, firm lock","de":"Mango fino, cierre firme","snd":"snick","mm":90},{"id":22,"s":1,"b":"CARRY-ONE","n":"Brass key shackle","ne":"Mosquetón llavero de latón","p":19,"q":"brass carabiner key","q2":"key shackle","d":"Keys in one tidy cluster","de":"Las llaves en un solo racimo","snd":"snick","mm":62},{"id":23,"s":1,"b":"KNURL-CO","n":"Mechanical lead holder","ne":"Portaminas de taller","p":28,"q":"lead holder pencil","q2":"mechanical pencil","d":"Two millimetres of graphite","de":"Dos milímetros de grafito","snd":"snick","mm":145},{"id":24,"s":1,"b":"CU-29","n":"Copper coin challenge piece","ne":"Moneda de reto en cobre","p":18,"q":"copper coin","q2":"medal copper","d":"Something to turn over while thinking","de":"Para girar mientras piensas","snd":"chime","mm":39},{"id":25,"s":1,"b":"SLIM-RIG","n":"Titanium whistle","ne":"Silbato de titanio","p":26,"q":"metal whistle","q2":"whistle","d":"Carries across a valley","de":"Se oye al otro lado del valle","snd":"chime","mm":58},{"id":26,"s":1,"b":"CARRY-ONE","n":"Pocket tape measure","ne":"Cinta métrica de bolsillo","p":21,"q":"tape measure","q2":"measuring tape","d":"Two metres in a palm","de":"Dos metros en la palma","snd":"detent","mm":50},{"id":27,"s":1,"b":"POCKET-SPEC","n":"Mini steel flashlight","ne":"Linterna mini de acero","p":39,"q":"small flashlight","q2":"flashlight","d":"A warm beam on a twist","de":"Luz cálida con un giro","snd":"snick","mm":78},{"id":28,"s":1,"b":"KNURL-CO","n":"Brass pocket ruler","ne":"Regla de bolsillo de latón","p":17,"q":"brass ruler","q2":"steel ruler","d":"Engraved to the half millimetre","de":"Grabada cada medio milímetro","snd":"detent","mm":150},{"id":29,"s":1,"b":"CU-29","n":"Solid copper spinning top","ne":"Peonza de cobre macizo","p":27,"q":"spinning top metal","q2":"spinning top","d":"Spins for whole minutes","de":"Gira durante minutos","snd":"chime","mm":35},{"id":30,"s":1,"b":"SLIM-RIG","n":"Leather card sleeve","ne":"Funda tarjetero de cuero","p":33,"q":"leather card holder","q2":"leather wallet","d":"Ages into your own colour","de":"Envejece con tu propio tono","snd":"punch","mm":100},{"id":31,"s":1,"b":"CARRY-ONE","n":"Stainless pocket scissors","ne":"Tijeras plegables de acero","p":23,"q":"folding scissors","q2":"scissors","d":"Fold flat, cut clean","de":"Planas al plegar, corte limpio","snd":"snick","mm":95},{"id":32,"s":2,"b":"ONE-TASK","n":"Carbon-steel chestnut peeler","ne":"Pelacastañas de acero al carbono","p":38,"q":"chestnut knife","q2":"peeler knife","d":"Its one job: peeling chestnuts","de":"Su único oficio: pelar castañas","snd":"pan"},{"id":33,"s":2,"b":"FORGE-MONO","n":"Cast-iron garlic press","ne":"Prensa de ajos de hierro fundido","p":34,"q":"garlic press","q2":"garlic crusher","d":"Its one job: crushing garlic","de":"Su único oficio: prensar ajo","snd":"pan"},{"id":34,"s":2,"b":"KITCHEN-UNIT","n":"Beechwood butter churn","ne":"Mantequera de haya","p":96,"q":"butter churn","q2":"churn wooden","d":"Its one job: turning cream into butter","de":"Su único oficio: convertir nata en mantequilla","snd":"pan"},{"id":35,"s":2,"b":"TAMP-58","n":"Calibrated brass espresso tamper","ne":"Prensador de café de latón calibrado","p":52,"q":"espresso tamper","q2":"coffee tamper","d":"Its one job: a level coffee bed","de":"Su único oficio: nivelar el café","snd":"detent"},{"id":36,"s":2,"b":"SINGLE-PAN","n":"Single-egg copper pan","ne":"Sartén de cobre para un huevo","p":58,"q":"small copper pan","q2":"copper pan","d":"Its one job: one fried egg","de":"Su único oficio: un huevo frito","snd":"pan"},{"id":37,"s":2,"b":"ONE-TASK","n":"Cherry stone remover","ne":"Deshuesador de cerezas","p":22,"q":"cherry pitter","q2":"olive pitter","d":"Its one job: freeing cherry stones","de":"Su único oficio: deshuesar cerezas","snd":"punch"},{"id":38,"s":2,"b":"FORGE-MONO","n":"Hand-forged nutcracker","ne":"Cascanueces forjado","p":29,"q":"nutcracker tool","q2":"nutcracker","d":"Its one job: opening walnuts","de":"Su único oficio: abrir nueces","snd":"punch"},{"id":39,"s":2,"b":"KITCHEN-UNIT","n":"Boxwood honey dipper","ne":"Cuchara de miel de boj","p":14,"q":"honey dipper","q2":"honey spoon","d":"Its one job: carrying honey","de":"Su único oficio: llevar la miel","snd":"chime"},{"id":40,"s":2,"b":"ONE-TASK","n":"Rotary apple peeler","ne":"Pelador de manzanas de manivela","p":42,"q":"apple peeler","q2":"apple corer","d":"Its one job: one long ribbon of peel","de":"Su único oficio: una sola tira de piel","snd":"detent"},{"id":41,"s":2,"b":"FORGE-MONO","n":"Single-bean nutmeg grater","ne":"Rallador de nuez moscada","p":18,"q":"nutmeg grater","q2":"grater","d":"Its one job: grating nutmeg","de":"Su único oficio: rallar nuez moscada","snd":"ratchet"},{"id":42,"s":2,"b":"TAMP-58","n":"Hand coffee grinder","ne":"Molinillo de café manual","p":79,"q":"manual coffee grinder","q2":"coffee mill","d":"Its one job: grinding today's cup","de":"Su único oficio: moler la taza de hoy","snd":"ratchet"},{"id":43,"s":2,"b":"SINGLE-PAN","n":"Cast-iron tortilla press","ne":"Prensa para tortillas de maíz","p":44,"q":"tortilla press","q2":"tortilladora","d":"Its one job: round tortillas","de":"Su único oficio: tortillas redondas","snd":"pan"},{"id":44,"s":2,"b":"KITCHEN-UNIT","n":"Bamboo matcha whisk","ne":"Batidor de bambú para matcha","p":24,"q":"chasen whisk","q2":"matcha whisk","d":"Its one job: foaming matcha","de":"Su único oficio: espumar matcha","snd":"chime"},{"id":45,"s":2,"b":"ONE-TASK","n":"Egg topper","ne":"Cortahuevos pasados por agua","p":19,"q":"egg cup spoon","q2":"egg cup","d":"Its one job: opening a boiled egg","de":"Su único oficio: abrir un huevo pasado por agua","snd":"punch"},{"id":46,"s":2,"b":"FORGE-MONO","n":"Fish bone tweezers","ne":"Pinzas para espinas","p":17,"q":"kitchen tweezers","q2":"tweezers","d":"Its one job: lifting fish bones","de":"Su único oficio: sacar espinas","snd":"snick"},{"id":47,"s":2,"b":"KITCHEN-UNIT","n":"Olive wood citrus reamer","ne":"Exprimidor de madera de olivo","p":16,"q":"wooden citrus reamer","q2":"lemon squeezer","d":"Its one job: juicing half a lemon","de":"Su único oficio: exprimir medio limón","snd":"chime"},{"id":48,"s":3,"b":"WHIP-ANTENNA","n":"Pocket shortwave radio","ne":"Radio de onda corta de bolsillo","p":64,"q":"transistor radio","q2":"pocket radio","d":"Whip antenna, far-off voices","de":"Antena telescópica y voces lejanas","snd":"static"},{"id":49,"s":3,"b":"SOUND-OBJECT","n":"Music box movement in acrylic","ne":"Caja de música en metacrilato","p":32,"q":"music box movement","q2":"music box mechanism","d":"Wind it and watch the pins sing","de":"Dale cuerda y mira cantar las púas","snd":"musicbox"},{"id":50,"s":3,"b":"HERTZ-01","n":"Brass tuning fork","ne":"Diapasón de latón","p":26,"q":"tuning fork","q2":"diapason","d":"A steady A at 440 Hz","de":"Un la constante a 440 Hz","snd":"chime"},{"id":51,"s":3,"b":"MONO-AMP","n":"Single-driver desktop speaker","ne":"Altavoz de sobremesa de una vía","p":118,"q":"vintage loudspeaker","q2":"loudspeaker","d":"One cone, the whole song","de":"Un solo cono, toda la canción","snd":"hum"},{"id":52,"s":3,"b":"NEEDLE-DB","n":"Analog VU meter","ne":"Vúmetro analógico","p":74,"q":"VU meter","q2":"analog meter needle","d":"Watch the room move the needle","de":"Mira cómo la sala mueve la aguja","snd":"hum"},{"id":53,"s":3,"b":"SOUND-OBJECT","n":"Hand-crank barrel organ","ne":"Organillo de manivela","p":58,"q":"barrel organ small","q2":"barrel organ","d":"A tune at the speed of your hand","de":"Melodía a la velocidad de tu mano","snd":"musicbox"},{"id":54,"s":3,"b":"HERTZ-01","n":"Crystal radio set","ne":"Radio de galena","p":48,"q":"crystal radio","q2":"crystal set receiver","d":"Plays from the airwaves themselves","de":"Suena solo con las ondas","snd":"static"},{"id":55,"s":3,"b":"MONO-AMP","n":"Valve amplifier","ne":"Amplificador de válvulas","p":240,"q":"vacuum tube amplifier","q2":"valve amplifier","d":"Orange glow, round bass","de":"Brillo naranja y graves redondos","snd":"hum"},{"id":56,"s":3,"b":"SOUND-OBJECT","n":"Steel tongue drum","ne":"Tambor de lengüetas","p":86,"q":"steel tongue drum","q2":"tongue drum","d":"Eight notes in a bowl","de":"Ocho notas en un cuenco","snd":"chime"},{"id":57,"s":3,"b":"HERTZ-01","n":"Brass hand bell","ne":"Campanilla de latón","p":29,"q":"brass hand bell","q2":"handbell","d":"Calls the table to dinner","de":"Llama a la mesa","snd":"chime"},{"id":58,"s":3,"b":"NEEDLE-DB","n":"Reel-to-reel tape spool","ne":"Bobina de cinta magnetofónica","p":36,"q":"reel to reel tape","q2":"tape reel","d":"A full evening on one wheel","de":"Una tarde entera en una rueda","snd":"hum"},{"id":59,"s":3,"b":"SOUND-OBJECT","n":"Wooden kalimba","ne":"Kalimba de madera","p":34,"q":"kalimba","q2":"mbira","d":"Thumb piano, soft rain tone","de":"Piano de pulgar, timbre de lluvia","snd":"musicbox"},{"id":60,"s":3,"b":"WHIP-ANTENNA","n":"Bakelite table radio","ne":"Radio de baquelita","p":132,"q":"bakelite radio","q2":"vintage radio","d":"Warm dial, patient tuning","de":"Dial cálido, sintonía paciente","snd":"static"},{"id":61,"s":3,"b":"MONO-AMP","n":"Brass gramophone horn","ne":"Gramófono de bocina","p":198,"q":"gramophone horn","q2":"gramophone","d":"Sound with a flower shape","de":"Sonido con forma de flor","snd":"hum"},{"id":62,"s":3,"b":"HERTZ-01","n":"Jaw harp","ne":"Birimbao","p":15,"q":"jaw harp","q2":"Jew's harp","d":"A drone between your teeth","de":"Un zumbido entre los dientes","snd":"hum"},{"id":63,"s":3,"b":"NEEDLE-DB","n":"Telegraph key","ne":"Manipulador de telégrafo","p":66,"q":"telegraph key","q2":"morse key","d":"Say it in dots and dashes","de":"Dilo con puntos y rayas","snd":"detent"},{"id":64,"s":4,"b":"RITUAL-01","n":"Weighted ceramic incense burner","ne":"Incensario de cerámica con peso","p":36,"q":"incense burner ceramic","q2":"incense burner","d":"A single line of smoke","de":"Una sola línea de humo","snd":"bowl"},{"id":65,"s":4,"b":"STORM-FLASK","n":"Glass storm barometer","ne":"Barómetro de tormenta de vidrio","p":44,"q":"storm glass","q2":"weather glass barometer","d":"Crystals sketch the coming weather","de":"Los cristales dibujan el tiempo","snd":"chime"},{"id":66,"s":4,"b":"CAST-GLOW","n":"Solid concrete oil lamp","ne":"Lámpara de aceite de hormigón","p":42,"q":"oil lamp","q2":"kerosene lamp","d":"A small steady flame","de":"Una llama pequeña y constante","snd":"bowl"},{"id":67,"s":4,"b":"SILICA-15","n":"Fifteen-minute hourglass","ne":"Reloj de arena de quince minutos","p":38,"q":"hourglass","q2":"sand timer","d":"A quarter hour you can see","de":"Un cuarto de hora a la vista","snd":"bowl"},{"id":68,"s":4,"b":"RITUAL-01","n":"Rotary dimmer switch","ne":"Regulador giratorio de luz","p":33,"q":"rotary light switch","q2":"dimmer switch","d":"Evening arrives by degrees","de":"La noche llega por grados","snd":"detent"},{"id":69,"s":4,"b":"WICK-LAB","n":"Brass candle snuffer","ne":"Apagavelas de latón","p":21,"q":"candle snuffer","q2":"candlestick brass","d":"Closes the day gently","de":"Cierra el día con suavidad","snd":"chime"},{"id":70,"s":4,"b":"WICK-LAB","n":"Beeswax pillar candle","ne":"Vela de cera de abeja","p":24,"q":"beeswax candle","q2":"candle flame","d":"Honey scent, calm light","de":"Aroma a miel y luz serena","snd":"bowl"},{"id":71,"s":4,"b":"CAST-GLOW","n":"Brass candlestick","ne":"Palmatoria de latón","p":39,"q":"brass candlestick","q2":"candle holder","d":"A handle for walking light","de":"Un asa para llevar la luz","snd":"chime"},{"id":72,"s":4,"b":"RITUAL-01","n":"Hand-hammered singing bowl","ne":"Cuenco cantor martillado","p":62,"q":"singing bowl","q2":"Tibetan bowl","d":"One strike lasts a minute","de":"Un toque dura un minuto","snd":"bowl"},{"id":73,"s":4,"b":"STORM-FLASK","n":"Galileo thermometer","ne":"Termómetro de Galileo","p":41,"q":"Galileo thermometer","q2":"thermometer glass","d":"Floating spheres tell the heat","de":"Esferas que flotan marcan el calor","snd":"chime"},{"id":74,"s":4,"b":"SILICA-15","n":"Cast-iron teapot","ne":"Tetera de hierro fundido","p":74,"q":"tetsubin","q2":"cast iron teapot","d":"Keeps the second cup warm","de":"Mantiene caliente la segunda taza","snd":"pan"},{"id":75,"s":4,"b":"CAST-GLOW","n":"Banker's desk lamp","ne":"Lámpara de banquero","p":110,"q":"banker's lamp","q2":"desk lamp green","d":"A pool of light for reading","de":"Un charco de luz para leer","snd":"detent"},{"id":76,"s":4,"b":"WICK-LAB","n":"Paper lantern","ne":"Farolillo de papel","p":27,"q":"paper lantern","q2":"chochin lantern","d":"Soft light on a warm night","de":"Luz suave en noche templada","snd":"bowl"},{"id":77,"s":4,"b":"RITUAL-01","n":"Stone mortar for incense","ne":"Mortero de piedra para incienso","p":35,"q":"stone mortar pestle","q2":"mortar and pestle","d":"Grind resin before lighting","de":"Muele la resina antes de encender","snd":"pan"},{"id":78,"s":4,"b":"SILICA-15","n":"Pendulum mantel clock","ne":"Reloj de péndulo de repisa","p":145,"q":"mantel clock","q2":"pendulum clock","d":"The room gets a heartbeat","de":"La sala gana un latido","snd":"detent"},{"id":79,"s":4,"b":"STORM-FLASK","n":"Aneroid wall barometer","ne":"Barómetro aneroide","p":88,"q":"aneroid barometer","q2":"barometer","d":"Tap the glass, read the sky","de":"Toca el cristal y lee el cielo","snd":"detent"},{"id":80,"s":5,"b":"BEARING-00","n":"Brass lensatic compass","ne":"Brújula lensática de latón","p":49,"q":"lensatic compass","q2":"brass compass","d":"Liquid-filled and steady","de":"Con líquido, aguja estable","snd":"ratchet"},{"id":81,"s":5,"b":"FIELD-UNIT","n":"Mechanical pedometer","ne":"Podómetro mecánico","p":35,"q":"mechanical pedometer","q2":"pedometer","d":"An analog dial for every step","de":"Una esfera para cada paso","snd":"ratchet"},{"id":82,"s":5,"b":"ALTI-DIAL","n":"Pocket analog altimeter","ne":"Altímetro analógico de bolsillo","p":82,"q":"altimeter pocket","q2":"altimeter","d":"Height read from air itself","de":"La altura leída en el aire","snd":"ratchet"},{"id":83,"s":5,"b":"SURVEY-CO","n":"Waterproof brass match safe","ne":"Fosforera estanca de latón","p":24,"q":"match safe","q2":"matchbox holder","d":"Dry matches in any weather","de":"Cerillas secas con cualquier tiempo","snd":"snick"},{"id":84,"s":5,"b":"LOUPE-10X","n":"Folding triplet loupe","ne":"Lupa triplete plegable","p":31,"q":"jeweler's loupe","q2":"loupe","d":"Ten times closer","de":"Diez veces más cerca","snd":"snick"},{"id":85,"s":5,"b":"BEARING-00","n":"Brass sextant","ne":"Sextante de latón","p":220,"q":"sextant","q2":"sextant instrument","d":"Finds your latitude by the sun","de":"Halla tu latitud con el sol","snd":"ratchet"},{"id":86,"s":5,"b":"FIELD-UNIT","n":"Pocket sundial","ne":"Reloj de sol de bolsillo","p":39,"q":"pocket sundial","q2":"sundial compass","d":"Time from a shadow","de":"La hora a partir de una sombra","snd":"chime"},{"id":87,"s":5,"b":"SURVEY-CO","n":"Brass spyglass","ne":"Catalejo de latón","p":76,"q":"brass telescope spyglass","q2":"spyglass","d":"Three draws of distance","de":"Tres tramos de distancia","snd":"snick"},{"id":88,"s":5,"b":"ALTI-DIAL","n":"Surveyor's tape reel","ne":"Cinta de agrimensor","p":34,"q":"surveyor tape reel","q2":"measuring tape reel","d":"Thirty metres, wound by hand","de":"Treinta metros a manivela","snd":"ratchet"},{"id":89,"s":5,"b":"BEARING-00","n":"Map measuring wheel","ne":"Curvímetro de mapas","p":28,"q":"opisometer","q2":"curvimeter","d":"Roll it along the route","de":"Rueda por la ruta","snd":"ratchet"},{"id":90,"s":5,"b":"FIELD-UNIT","n":"Enamel field mug","ne":"Taza esmaltada de campo","p":18,"q":"enamel mug","q2":"camping mug","d":"Coffee at any altitude","de":"Café a cualquier altura","snd":"pan"},{"id":91,"s":5,"b":"SURVEY-CO","n":"Geologist's hammer","ne":"Martillo de geólogo","p":47,"q":"geological hammer","q2":"rock hammer","d":"Opens a stone's story","de":"Abre la historia de una piedra","snd":"punch"},{"id":92,"s":5,"b":"LOUPE-10X","n":"Brass field microscope","ne":"Microscopio de campo de latón","p":164,"q":"brass microscope","q2":"antique microscope","d":"A pond in one drop","de":"Un estanque en una gota","snd":"ratchet"},{"id":93,"s":5,"b":"ALTI-DIAL","n":"Mechanical stopwatch","ne":"Cronómetro mecánico","p":69,"q":"mechanical stopwatch","q2":"stopwatch","d":"Crown starts, crown holds","de":"La corona arranca y marca","snd":"detent"},{"id":94,"s":5,"b":"BEARING-00","n":"Prismatic bearing compass","ne":"Brújula prismática","p":98,"q":"prismatic compass","q2":"marching compass","d":"Sight and read at once","de":"Apunta y lee a la vez","snd":"ratchet"},{"id":95,"s":5,"b":"FIELD-UNIT","n":"Canvas field binoculars","ne":"Prismáticos de campo","p":112,"q":"vintage binoculars","q2":"binoculars","d":"Birds, ridgelines, stars","de":"Aves, crestas y estrellas","snd":"snick"},{"id":96,"s":6,"b":"RELIC-DROP","n":"Vintage railway ticket punch","ne":"Tenaza de revisor de tren","p":45,"q":"ticket punch","q2":"conductor punch","d":"Leaves a tiny shaped hole","de":"Deja un pequeño agujero con forma","snd":"punch"},{"id":97,"s":6,"b":"WILDCARD-07","n":"Meteorite slice on acrylic","ne":"Lámina de meteorito en metacrilato","p":128,"q":"pallasite meteorite slice","q2":"meteorite slice","d":"Stony-iron, older than Earth's rocks","de":"Metálico y pétreo, llegado del espacio","snd":"chime"},{"id":98,"s":6,"b":"ARCHIVE-ONE","n":"Antique apothecary weights","ne":"Pesas antiguas de botica","p":66,"q":"apothecary weights","q2":"balance weights brass","d":"A nested set, gram by gram","de":"Juego encajado, gramo a gramo","snd":"detent"},{"id":99,"s":6,"b":"ODDITY-DEPT","n":"Glass telegraph insulator","ne":"Aislador de telégrafo de vidrio","p":29,"q":"glass insulator telegraph","q2":"glass insulator","d":"Sea-green glass from the wires","de":"Vidrio verdemar de los tendidos","snd":"chime"},{"id":100,"s":6,"b":"ZERO-STOCK","n":"Numbered risograph print","ne":"Lámina risográfica numerada","p":34,"q":"risograph print","q2":"screen print poster","d":"Signed, numbered, off-register","de":"Firmada, numerada y con encanto","snd":"punch"},{"id":101,"s":6,"b":"RELIC-DROP","n":"Ammonite fossil","ne":"Fósil de amonite","p":52,"q":"ammonite fossil","q2":"ammonite","d":"A spiral from deep time","de":"Una espiral del tiempo profundo","snd":"chime"},{"id":102,"s":6,"b":"ARCHIVE-ONE","n":"Typewriter key set","ne":"Teclas de máquina de escribir","p":38,"q":"typewriter keys","q2":"typewriter","d":"Letters with a past life","de":"Letras con vida anterior","snd":"detent"},{"id":103,"s":6,"b":"ODDITY-DEPT","n":"Ship's porthole mirror","ne":"Espejo de ojo de buey","p":118,"q":"porthole","q2":"ship porthole","d":"A round view of your hallway","de":"Una vista redonda del pasillo","snd":"pan"},{"id":104,"s":6,"b":"ZERO-STOCK","n":"Letterpress wood type block","ne":"Tipo móvil de madera","p":22,"q":"wood type letterpress","q2":"movable type","d":"One very large letter","de":"Una letra muy grande","snd":"punch"},{"id":105,"s":6,"b":"WILDCARD-07","n":"Armillary sphere","ne":"Esfera armilar","p":96,"q":"armillary sphere","q2":"armillary","d":"The sky in brass rings","de":"El cielo en anillos","snd":"ratchet"},{"id":106,"s":6,"b":"RELIC-DROP","n":"Vintage bus conductor machine","ne":"Máquina de billetes antigua","p":88,"q":"ticket machine conductor","q2":"ticket machine vintage","d":"Crank out a ticket to anywhere","de":"Un billete a cualquier parte","snd":"ratchet"},{"id":107,"s":6,"b":"ARCHIVE-ONE","n":"Antique brass diving helmet model","ne":"Maqueta de escafandra de latón","p":140,"q":"diving helmet brass","q2":"diving helmet","d":"The deep, on a shelf","de":"El fondo del mar en la estantería","snd":"pan"},{"id":108,"s":6,"b":"ODDITY-DEPT","n":"Crystal prism","ne":"Prisma de cristal","p":19,"q":"glass prism rainbow","q2":"optical prism","d":"Keeps a rainbow indoors","de":"Guarda un arcoíris en casa","snd":"chime"},{"id":109,"s":6,"b":"WILDCARD-07","n":"Wind-up tin robot","ne":"Robot de hojalata a cuerda","p":41,"q":"tin toy robot","q2":"tin robot","d":"Marches with great seriousness","de":"Desfila muy serio","snd":"ratchet"},{"id":110,"s":6,"b":"ZERO-STOCK","n":"Antique botanical plate","ne":"Lámina botánica antigua","p":47,"q":"botanical illustration plate","q2":"botanical illustration","d":"A leaf, studied for ever","de":"Una hoja estudiada para siempre","snd":"punch"},{"id":111,"s":6,"b":"RELIC-DROP","n":"Wax seal and handle","ne":"Sello de lacre","p":26,"q":"wax seal stamp","q2":"sealing wax","d":"Letters become occasions","de":"Cada carta, una ocasión","snd":"punch"}]}</script>
+<script>
+/* Cloudflare worker "mono" (mono-worker.js) */
+const WORKER="https://mono.paniaguai.workers.dev";
+const URL_APP="https://easylandx.github.io/mono/";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* storage keys start with "mono-" because other apps share this origin */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('mono-'+k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem('mono-'+k,JSON.stringify(v))}catch(e){try{localStorage.removeItem('mono-img');localStorage.setItem('mono-'+k,JSON.stringify(v))}catch(x){}}};
+
+/* ---------- language ---------- */
+let LANG=load('lang','en')=='es'?'es':'en';
+const t=(en,es)=>LANG=='es'?es:en;
+const nm=p=>LANG=='es'&&p.ne||p.n, ds=p=>LANG=='es'&&p.de||p.d;
+const LOC=()=>LANG=='es'?'es-ES':'en-GB';
+
+/* ---------- the week ---------- */
+const SLOTS=[
+ {d:['Monday','Lunes'],c:['Desk Totem','Tótem Mesa']},
+ {d:['Tuesday','Martes'],c:['Pocket Relic','Reliquia Bolsillo']},
+ {d:['Wednesday','Miércoles'],c:['Kitchen Instrument','Instrumento Cocina']},
+ {d:['Thursday','Jueves'],c:['Analog Audio','Audio Analógico']},
+ {d:['Friday','Viernes'],c:['Domestic Ritual','Ritual Doméstico']},
+ {d:['Saturday','Sábado'],c:['Field Oddity','Rareza Campo']},
+ {d:['Sunday','Domingo'],c:['Wildcard Drop','Lanzamiento Sorpresa']}];
+const L=a=>a[LANG=='es'?1:0];
+const PREVIEW=(()=>{const n=+new URLSearchParams(location.search).get('day');return n>=1&&n<=7?n-1:null})();
+const keyOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* TODAY: date key and slot (0 = Monday). ?day=1..7 previews another slot. */
+function today(){const d=new Date();let s=(d.getDay()+6)%7;if(PREVIEW!=null)d.setDate(d.getDate()+(PREVIEW-s+7)%7);return{key:keyOf(d),slot:(d.getDay()+6)%7,date:d}}
+function tomorrow(){const d=new Date(today().date);d.setDate(d.getDate()+1);return{key:keyOf(d),slot:(d.getDay()+6)%7}}
+const dayFrac=()=>{const d=new Date();return(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())/86400};
+const toMidnight=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);return Math.max(0,(m-d)/1000|0)};
+const hms=s=>[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
+const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return(h^(h>>>13))>>>0};
+
+/* ---------- state ---------- */
+let P=[];
+let S=Object.assign({orders:[],champs:{},heroes:{},bracket:null,extra:[],rvs:{},ai:0,pi:0,addrs:[{n:'Alex Imaginary',s:'42 Plinth Street',c:'00001 Gallery City'}]},load('state',{}));
+const save=()=>put('state',S);
+const ALL=()=>[...P,...S.extra],find=id=>ALL().find(p=>p.id==id);
+const pool=slot=>ALL().filter(p=>p.s==slot);
+/* Today's object: the champion you crowned yesterday, otherwise the (simulated) crowd's pick */
+function hero(){const{key,slot}=today();let p=find(S.heroes[key]);
+ if(!p||p.s!=slot){p=find(S.champs[key]);if(!p||p.s!=slot){const l=P.filter(x=>x.s==slot);p=l[hash('crowd'+key)%l.length]}S.heroes[key]=p.id;save()}
+ return p}
+const order=key=>S.orders.find(o=>o.key==key);
+
+/* ---------- group price ---------- */
+const tiers=p=>[[100,p.p],[500,Math.round(p.p*.81)],[1000,Math.round(p.p*.6)]];
+function backers(){const{key}=today(),n=Math.min(999,Math.max(12,Math.floor(40+975*Math.pow(dayFrac(),.75))+hash(key)%40-20));const o=order(key);return o?Math.max(n,o.unit):n}
+const priceAt=(p,n)=>{const T=tiers(p);return n>=1000?T[2][1]:n>=500?T[1][1]:T[0][1]};
+const money=n=>LANG=='es'?n.toLocaleString('es-ES')+' $':'$'+n.toLocaleString('en-US');
+const num=n=>n.toLocaleString(LANG=='es'?'de-DE':'en-US');
+
+/* ---------- Wikimedia Commons photos (cached in the browser) ---------- */
+const IC=load('img',{});let busy=0;const QU=[];
+function getImg(p){return new Promise(r=>{if(IC[p.q])return r(IC[p.q]);QU.push({p,r});pump()})}
+function pump(){while(busy<3&&QU.length){const j=QU.shift();busy++;(async()=>{let m=IC[j.p.q]||await wiki(j.p.q)||(j.p.q2&&await wiki(j.p.q2));if(m){IC[j.p.q]=m;put('img',IC)}j.r(m)})().finally(()=>{busy--;pump()})}}
+const plain=h=>(new DOMParser().parseFromString(h||'','text/html').body.textContent||'').trim().slice(0,60);
+async function wiki(q){try{const j=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=960&gsrsearch='+encodeURIComponent(q+' filetype:bitmap'))).json();
+ const g=Object.values(j.query.pages).sort((a,b)=>a.index-b.index).find(x=>{const i=x.imageinfo?.[0];return i&&i.mime=='image/jpeg'&&i.width>=800&&i.height>=600&&i.thumburl});if(!g)return null;
+ const i=g.imageinfo[0],e=i.extmetadata||{};return{u:i.thumburl,page:i.descriptionurl,a:plain(e.Artist?.value),l:plain(e.LicenseShortName?.value)}}catch(e){return null}}
+const ph=p=>`<div class="ph" data-id="${p.id}"><span>${esc(nm(p))}</span></div>`;
+function hydrate(){$$('.ph:not([data-d])').forEach(el=>{el.dataset.d=1;const p=find(el.dataset.id);if(!p)return;getImg(p).then(m=>{if(!m)return;const i=new Image();i.alt=nm(p);i.referrerPolicy='no-referrer';i.onload=()=>{i.classList.add('in');el.querySelector('span')?.remove()};i.src=m.u;el.prepend(i);
+ const c=el.dataset.credit&&$('#'+el.dataset.credit);if(c&&/^https:/.test(m.page))c.innerHTML=`${t('Photo','Foto')}: ${esc(m.a||'Wikimedia')}${m.l?', '+esc(m.l):''}, <a href="${esc(m.page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>`})})}
+
+/* ---------- sounds (made in the browser, no files) ---------- */
+let AC;
+function noise(at,d,f,v,type='bandpass',q=1){const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.value=v;s.connect(fl).connect(g).connect(AC.destination);s.start(AC.currentTime+at)}
+function tone(f,at,d,v,type='sine',f2){const o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,a);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.008);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(g).connect(AC.destination);o.start(a);o.stop(a+d+.05)}
+const SND={
+ detent(){[0,.11,.22].forEach(a=>{noise(a,.018,3200,.6,'bandpass',6);tone(1900,a,.05,.08,'triangle')})},
+ snick(){noise(0,.03,2400,.5,'bandpass',3);noise(.09,.05,4200,.8,'bandpass',5);tone(2600,.09,.12,.1,'triangle')},
+ pan(){tone(520,0,.9,.14,'triangle');tone(1370,0,.5,.07);noise(0,.04,1800,.4)},
+ static(){for(let i=0;i<24;i++)noise(i*.07,.09,500+Math.random()*3500,.18,'bandpass',2);tone(700,.1,1.3,.04,'sine',1500)},
+ chime(){tone(440,0,2.2,.18);tone(880,0,1.2,.04)},
+ hum(){tone(100,0,1.6,.18,'sawtooth');tone(200,0,1.6,.06);tone(330,.2,1.2,.05,'triangle')},
+ musicbox(){[1047,1319,1568,2093,1760,1568,1319,1047].forEach((f,i)=>tone(f,i*.19,.7,.09))},
+ bowl(){tone(220,0,3,.16);tone(591,0,2.4,.07);tone(1102,0,1.4,.03)},
+ ratchet(){for(let i=0;i<8;i++)noise(i*.055,.014,2000+i*90,.5,'bandpass',8)},
+ punch(){noise(0,.05,1100,.8,'bandpass',2);tone(160,0,.09,.2,'square',70)},
+ stamp(){tone(130,0,.12,.35,'triangle',55);noise(0,.06,700,.9,'lowpass');noise(.1,.02,3000,.35)}};
+function play(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();(SND[k]||SND.detent)();meter()}catch(e){}}
+let MT;function meter(){const n=$('.needle');if(!n)return;clearInterval(MT);let i=0;MT=setInterval(()=>{n.style.transform=`rotate(${i++<16?-30+Math.random()*68:-42}deg)`;if(i>16)clearInterval(MT)},95)}
+
+/* ---------- page ---------- */
+function weekH(){const s=today().slot;$('#week').innerHTML=SLOTS.map((x,i)=>`<div class="${i==s?'now':''}" ${i==s?'aria-current="date"':''}><b>${L(x.d).slice(0,3)}</b><span>${esc(L(x.c))}</span></div>`).join('')}
+const soundLabel=(p,s)=>s==0?t('Click to hear the brass detent','Pulsa y escucha el clic del latón'):s==3?t('Audition object','Escuchar el objeto'):t('Hear the object','Escuchar el objeto');
+function scaleSvg(p){const k=3,w=p.mm*k,cw=85.6*k,W=Math.max(w,cw)+4;
+ return`<svg viewBox="0 0 ${W} 232" role="img" aria-label="${t('Size comparison with a bank card','Comparación de tamaño con una tarjeta')}"><rect x="2" y="2" width="${cw}" height="${54*k}" rx="9" fill="none" stroke="#000" stroke-width="2"/><text x="14" y="26" font-size="14">${t('Bank card, 86 mm','Tarjeta bancaria, 86 mm')}</text><rect x="2" y="180" width="${w}" height="22" fill="#000"/><text x="2" y="224" font-size="14">${esc(nm(p))}, ${p.mm} mm</text></svg>`}
+function hookH(p,s){
+ const H=[
+  [t('One object, all the room','Un objeto, todo el espacio'),t('Turn it, wind it, press it. This one is made to be touched.','Gíralo, dale cuerda, púlsalo. Está hecho para tocarlo.'),`<div class="big">${esc(ds(p))}</div>`],
+  [t('Pocket scale','A escala de bolsillo'),esc(ds(p))+'.',p.mm?scaleSvg(p):`<div class="big">${t('Fits in a pocket','Cabe en el bolsillo')}</div>`],
+  [t('Radical specialisation','Especialización radical'),t('A whole day of storefront for a tool with a single task.','Un escaparate entero, un día entero, para una herramienta de una sola tarea.'),`<div class="big">${esc(ds(p))}</div>`],
+  [t('Audition the object','Escucha el objeto'),esc(ds(p))+'.',`<div class="vu"><svg viewBox="0 0 300 160" aria-hidden="true"><path d="M30 130A140 140 0 0 1 270 130" fill="none" stroke="#000" stroke-width="3"/>${[...Array(13)].map((_,i)=>{const a=(-60+i*10)*Math.PI/180;return`<line x1="${150+118*Math.sin(a)}" y1="${150-118*Math.cos(a)}" x2="${150+132*Math.sin(a)}" y2="${150-132*Math.cos(a)}" stroke="#000" stroke-width="${i>9?5:2}"/>`}).join('')}<line class="needle" x1="150" y1="150" x2="150" y2="34" stroke="#000" stroke-width="3"/><circle cx="150" cy="150" r="9"/></svg><button type="button" class="btn" onclick="play('${p.snd}')">${t('Audition object','Escuchar el objeto')}</button></div>`],
+  [t('Gone at midnight','Desaparece a medianoche'),esc(ds(p))+'.',`<div class="big clock-t">${hms(toMidnight())}</div>`],
+  [t('Field instrument','Instrumento de campo'),esc(ds(p))+'.',`<div class="big">${t('Zero batteries.<br>Zero apps.<br>100-year lifespan.','Cero pilas.<br>Cero apps.<br>100 años de vida.')}</div>`],
+  [t('Sunday wildcard','Comodín del domingo'),t("Picked by Saturday's chaotic community bracket.",'Elegido en el caótico torneo del sábado.'),`<div class="big">${esc(ds(p))}</div>`]][s];
+ return`<section class="hook"><div><h2>${H[0]}</h2><p>${H[1]}</p></div>${H[2]}</section>`}
+function heroH(){const{slot,key}=today(),p=hero(),yours=S.champs[key]==p.id;
+ return`<section class="wrap">
+ <div class="top-grid">
+  <p class="when">${L(SLOTS[slot].d)}: ${esc(L(SLOTS[slot].c))}${PREVIEW!=null?' ('+t('preview','vista previa')+')':''}</p>
+  <div class="side"><div class="clock"><span class="clock-t">${hms(toMidnight())}</span><small>${t('until midnight','hasta medianoche')}</small></div>
+  <div class="ask"><h3>${t('Ask the curator','Pregunta sobre el objeto')}</h3><div id="chat">${LOG.map(line).join('')}</div><div id="typing"></div><form class="line" onsubmit="event.preventDefault();talk()"><input id="say" maxlength="200" autocomplete="off" aria-label="${t('Your question','Tu pregunta')}" placeholder="${t('Your question','Tu pregunta')}"><button class="btn">${t('Send','Enviar')}</button></form></div></div>
+  <h1 lang="${LANG}">${esc(nm(p))}</h1>
+ </div>
+ <div class="hero">
+  <div><div class="plate ${slot==4?'dark':''}">${ph(p).replace('class="ph"','class="ph" data-credit="cred"')}</div><div class="credit" id="cred"></div></div>
+  <div class="buy">
+   <div><div class="brand">${esc(p.b)}</div><p class="lead">${esc(ds(p))}.</p>${yours?`<p>${t('You crowned this one yesterday.','Lo coronaste ayer.')}</p>`:''}</div>
+   <div id="group"></div>
+   <div class="acts"><button type="button" class="btn" id="commit" onclick="checkout()"></button><button type="button" class="btn ghost" onclick="play('${p.snd}')">${soundLabel(p,slot)}</button></div>
+   <div class="row"><button type="button" class="link" onclick="shareWA()">${t('Share on WhatsApp','Compartir por WhatsApp')}</button><a class="link" href="#duel">${t("Vote for tomorrow's object",'Vota el objeto de mañana')}</a></div>
+  </div>
+ </div>
+ ${hookH(p,slot)}
+ <div class="floor">
+  <div><h3>${t('Collector notes','Notas de coleccionistas')}</h3><div id="rv">${S.rvs[p.id+LANG]?rvh(S.rvs[p.id+LANG]):`<p>${t('Simulated notes from other backers, written by AI.','Notas simuladas de otros compradores, escritas con IA.')}</p><p style="margin-top:12px"><button type="button" class="btn ghost" onclick="rev()">${t('Write the notes','Escribir las notas')}</button></p>`}</div></div>
+ </div></section>`}
+function groupUpd(){const g=$('#group');if(!g)return;const p=hero(),n=backers(),o=order(today().key),now=priceAt(p,n),T=tiers(p);
+ /* three equal segments: 0-100, 100-500, 500-1000 */
+ const w=n<100?n/100*33.33:n<500?33.33+(n-100)/400*33.33:66.66+(n-500)/500*33.34;
+ g.innerHTML=`<div class="price"><b>${money(now)}</b>${now<p.p?`<s>${money(p.p)}</s>`:''}</div><p style="margin:6px 0 10px">${num(n)} ${t('backers today','compradores hoy')}${n<1000?`, ${num((n<500?500:1000)-n)} ${t('to unlock','para desbloquear')} ${money(T[n<500?1:2][1])}`:''}</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="${n}"><i style="width:${w}%"></i><em style="left:33.33%"></em><em style="left:66.66%"></em></div><div class="tiers">${T.map(([k,v])=>`<div class="${n>=k?'on':''}"><b>${money(v)}</b>${num(k)} ${t('backers','compradores')}</div>`).join('')}</div>`;
+ const b=$('#commit');if(b){b.textContent=o?`${t('Choice made: unit','Elección hecha: unidad')} #${String(o.unit).padStart(4,'0')}`:`${t("Commit to today's drop",'Quiero el objeto de hoy')}, ${money(now)}`;b.onclick=o?()=>receipt(o.id):checkout}}
+
+/* ---------- checkout, receipt, orders ---------- */
+const PAY=[['Visa ending in 4242 (imaginary)','Visa acabada en 4242 (imaginaria)'],['Mono gallery card (imaginary)','Tarjeta Mono Gallery (imaginaria)'],['Pay with a handshake','Pago con un apretón de manos']];
+let LASTF=null;
+function openS(h,cls=''){if(!$('#ov').classList.contains('on'))LASTF=document.activeElement;$('#sheet').className='sheet '+cls;$('#sheet').innerHTML=`<button type="button" class="x" onclick="closeS()" aria-label="${t('Close','Cerrar')}">×</button>${h}`;$('#ov').classList.add('on');document.body.style.overflow='hidden';$('#sheet .x').focus()}
+function closeS(){$('#ov').classList.remove('on');document.body.style.overflow='';LASTF?.focus?.()}
+function checkout(){const p=hero();if(order(today().key))return;ga('begin_checkout',{item_name:p.n});
+ openS(`<h2>${t('One unit, yours','Una unidad para ti')}</h2><p><b>${esc(p.b)}</b> ${esc(nm(p))}</p>
+ <h3>${t('Deliver to','Enviar a')}</h3>${S.addrs.map((a,i)=>`<label class="opt"><input type="radio" name="ad" ${i==S.ai?'checked':''} onchange="S.ai=${i};save()"><span><b>${esc(a.n)}</b><br>${esc(a.s)}, ${esc(a.c)}</span></label>`).join('')}
+ <details><summary class="link">${t('Add another address','Añadir otra dirección')}</summary><div class="f"><input id="an" placeholder="${t('Full name','Nombre y apellidos')}"><input id="as" placeholder="${t('Street','Calle y número')}"><input id="ac" placeholder="${t('Postcode and city','Código postal y ciudad')}"><button type="button" class="btn ghost" onclick="addAddr()">${t('Use this address','Usar esta dirección')}</button></div></details>
+ <h3>${t('Payment','Pago')}</h3>${PAY.map((x,i)=>`<label class="opt"><input type="radio" name="pm" ${i==S.pi?'checked':''} onchange="S.pi=${i};save()">${L(x)}</label>`).join('')}
+ <div style="margin-top:18px"><div class="sum"><span>${t('Shipping','Envío')}</span><span>${t('Free','Gratis')}</span></div><div class="sum t"><span>Total</span><span>${money(priceAt(p,backers()+1))}</span></div></div>
+ <p style="font-size:13px;margin:8px 0 14px">${t('A simulated order: your money stays with you.','Pedido simulado: tu dinero se queda contigo.')}</p>
+ <button type="button" class="btn" style="width:100%" onclick="commit()">${t('Commit and print my receipt','Confirmar e imprimir mi ticket')}</button>`)}
+function addAddr(){const n=$('#an').value.trim(),s=$('#as').value.trim(),c=$('#ac').value.trim();if(!n||!s)return toast(t('Add a name and a street','Escribe un nombre y una calle'));S.addrs.push({n,s,c});S.ai=S.addrs.length-1;save();checkout()}
+function commit(){const p=hero(),{key}=today();if(order(key))return;const unit=Math.min(1000,backers()+1),a=S.addrs[S.ai],price=priceAt(p,unit);
+ const o={id:'M'+key.replace(/-/g,'')+'-'+String(unit).padStart(4,'0'),key,pid:p.id,b:p.b,n:p.n,ne:p.ne,unit,price,t:Date.now(),left:toMidnight(),a:a.n+', '+a.s,pay:S.pi};
+ S.orders.unshift(o);save();play('snick');ga('purchase',{transaction_id:o.id,currency:'USD',value:price});groupUpd();headUpd();receipt(o.id)}
+function bars(s){let x=0,o='';for(const ch of s.replace(/\D/g,'')){const n=+ch;[1+n%3,1+(n>>1)%2,2].forEach(w=>{o+=`<rect x="${x}" width="${w}" height="40"/>`;x+=w+2})}return`<svg viewBox="0 0 ${x} 40" preserveAspectRatio="none" aria-hidden="true">${o}</svg>`}
+function receipt(id){const o=S.orders.find(x=>x.id==id);if(!o)return;const d=new Date(o.t),r=(a,b)=>`<div class="sum"><span>${a}</span><span>${b}</span></div>`;
+ openS(`<div class="rcpt"><div class="end" style="font-size:20px">MONO</div><hr><div class="unit">${t('UNIT','UNIDAD')} #${String(o.unit).padStart(4,'0')} ${t('OF','DE')} ${num(1000)}</div><hr>
+ <div><b>${esc(o.b)}</b><br>${esc(nm(o))}</div>${r(t('Price','Precio'),money(o.price))}${r(t('Shipping','Envío'),t('Free','Gratis'))}<hr>
+ ${r(t('Claimed','Reservado'),d.toLocaleDateString(LOC())+' '+d.toTimeString().slice(0,8))}${r(t('Beat midnight by','Antes de medianoche'),hms(o.left))}
+ <div>${t('To','Para')}: ${esc(o.a)}</div><div>${L(PAY[o.pay]||PAY[0])}</div>${bars(o.id)}<div class="end" style="font-weight:400">${o.id}</div><hr>
+ <div class="end">${t('One Choice Made — Return Tomorrow at 00:00 for the Next Champion','Una elección hecha. Vuelve mañana a las 00:00 por el próximo campeón')}</div></div>
+ <div class="row noprint" style="justify-content:center;margin-top:16px"><button type="button" class="link" onclick="print()">${t('Print receipt','Imprimir ticket')}</button><button type="button" class="link" onclick="openOrders()">${t('All my receipts','Todos mis tickets')}</button></div>`);ga('view_receipt')}
+/* demo speed: Preparing > Shipped > Out for delivery > Delivered in about 2½ minutes */
+const stage=o=>{const s=(Date.now()-o.t)/1000;return s>150?3:s>100?2:s>40?1:0};
+const STG=[['Preparing','Preparando'],['Shipped','Enviado'],['On its way','En reparto'],['Delivered','Entregado']];
+function openOrders(){openS(`<h2>${t('My receipts','Mis tickets')}</h2><div id="ords">${ordersH()}</div>`)}
+function ordersH(){return S.orders.map(o=>{const k=stage(o);return`<div class="ord"><b>${esc(o.b)}</b> ${esc(nm(o))}<br>${t('Unit','Unidad')} #${String(o.unit).padStart(4,'0')}, ${money(o.price)}, ${new Date(o.t).toLocaleDateString(LOC(),{day:'numeric',month:'long'})}<div class="steps">${STG.map((x,i)=>`<div class="${i<=k?'on':''}">${L(x)}</div>`).join('')}</div><div class="row"><button type="button" class="link" onclick="receipt('${o.id}')">${t('View receipt','Ver ticket')}</button><button type="button" class="link" onclick="chatOrder('${o.id}')">${t('Ask about this order','Consultar este pedido')}</button></div></div>`}).join('')||`<p>${t("Your first receipt is waiting. Commit to today's object to print it.",'Tu primer ticket te espera. Reserva el objeto de hoy para imprimirlo.')}</p>`}
+
+/* ---------- tomorrow's 1v1 bracket ---------- */
+let LOCK=false;
+const shuffle=(a,seed)=>a.map(x=>[hash(seed+':'+x.id),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function bracket(){const{key,slot}=tomorrow();let B=S.bracket;
+ if(!B||B.key!=key||B.ids.some(i=>!find(i))){const extra=shuffle(S.extra.filter(p=>p.s==slot),key).slice(0,8),base=shuffle(P.filter(p=>p.s==slot),key).slice(0,16-extra.length);B=S.bracket={key,slot,ids:shuffle([...extra,...base],'draw'+key).map(p=>p.id),picks:[]};save()}
+ return B}
+/* duel number i (0..14): the first 8 come from the draw, the rest from earlier winners */
+function pairOf(B,i){const all=[...B.ids,...B.picks];return[all[i*2],all[i*2+1]]}
+/* simulated crowd share, in percent, for the first object of a pair */
+function share(key,a,b){const x=22+hash(key+Math.min(a,b)+'v'+Math.max(a,b))%57;return a<b?x:100-x}
+const roundName=i=>i<8?t(`Round of 16, duel ${i+1} of 8`,`Octavos, duelo ${i+1} de 8`):i<12?t(`Quarter-final ${i-7} of 4`,`Cuartos de final, ${i-7} de 4`):i<14?t(`Semi-final ${i-11} of 2`,`Semifinal ${i-11} de 2`):t('The final','La final');
+function arenaH(){const B=bracket(),i=B.picks.length,tm=SLOTS[B.slot];
+ let body;
+ if(i<15){const[a,b]=pairOf(B,i).map(find);const card=(p,side)=>`<button type="button" class="card" data-side="${side}" onclick="pick(${side})">${ph(p)}<strong>${esc(nm(p))}</strong><small>${esc(p.b)}, ${money(p.p)}</small><span class="vote"></span></button>`;
+  body=`<div class="round">${roundName(i)}. ${t('Left or right? Tap, swipe or use the arrow keys.','¿Izquierda o derecha? Toca, desliza o usa las flechas.')}</div><div class="duel" id="dz">${card(a,0)}<span class="or">${t('or','o')}</span>${card(b,1)}</div>`}
+ else{const p=find(B.picks[14]);body=`<div class="win">${ph(p)}<div><h2>${esc(nm(p))}</h2><p style="margin:12px 0 20px">${t(`Your sole survivor. It takes over your storefront on ${L(tm.d)} at 00:00.`,`Tu único superviviente. Ocupará tu escaparate el ${L(tm.d).toLowerCase()} a las 00:00.`)}</p><div class="row"><button type="button" class="btn" onclick="shareWA(${p.id})">${t('Share my champion','Compartir mi campeón')}</button><button type="button" class="link" onclick="redo()">${t('Vote again','Votar otra vez')}</button></div></div></div>`}
+ return`<div class="wrap"><div class="ahead"><div><h2>${t("Tomorrow's duel",'El duelo de mañana')}: ${esc(L(tm.c))}</h2><p>${t('Sixteen objects, fifteen duels, one survivor. The crowd shown is simulated.','Dieciséis objetos, quince duelos, un superviviente. El público es simulado.')}</p></div><button type="button" class="link" onclick="moreAI(this)">${t('Add AI contenders','Añadir candidatos con IA')}</button></div><div class="track" aria-hidden="true">${[...Array(15)].map((_,k)=>`<i class="${k<i?'done':k==i?'cur':''}"></i>`).join('')}</div>${body}</div>`}
+function renderArena(){const a=$('#duel');if(!a)return;a.innerHTML=arenaH();hydrate();swipe()}
+function pick(side){if(LOCK)return;const B=bracket(),i=B.picks.length;if(i>=15)return;LOCK=true;
+ const ids=pairOf(B,i),s=share(B.key,...ids),pc=[s,100-s];play('stamp');
+ $$('.duel .card').forEach((c,k)=>{c.disabled=true;c.classList.toggle('pick',k==side);c.querySelector('.vote').innerHTML=`<b>${pc[k]} %</b><div class="bar"><i></i></div>`+(k==side?`<span class="stamp" style="display:inline-block;margin-top:8px">${t('Your vote','Tu voto')}</span>`:'');requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelector('.bar i').style.width=pc[k]+'%'))});
+ setTimeout(()=>{LOCK=false;if(S.bracket!==B||B.picks.length!=i)return;B.picks.push(ids[side]);if(B.picks.length==15){S.champs[B.key]=ids[side];delete S.heroes[B.key];ga('champion_crowned',{item_name:find(ids[side]).n})}save();renderArena()},1500)}
+function redo(){const B=bracket();B.picks=[];delete S.champs[B.key];save();renderArena()}
+function swipe(){const z=$('#dz');if(!z)return;let x=null,y;z.onpointerdown=e=>{x=e.clientX;y=e.clientY};z.onpointercancel=()=>x=null;
+ z.onpointerup=e=>{if(x==null)return;const dx=e.clientX-x,dy=e.clientY-y;x=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){z.dataset.sw=Date.now();pick(dx<0?0:1)}};
+ z.addEventListener('click',e=>{if(Date.now()-(+z.dataset.sw||0)<400){e.stopPropagation();e.preventDefault()}},true)}
+addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#cs').classList.contains('on'))toggleCS(false);else closeS();return}
+ if((e.key=='ArrowLeft'||e.key=='ArrowRight')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!$('#ov').classList.contains('on')){const z=$('#dz');if(!z)return;const r=z.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>innerHeight*.3){e.preventDefault();pick(e.key=='ArrowLeft'?0:1)}}});
+
+/* ---------- AI (worker) ---------- */
+async function api(path,body){try{const r=await fetch(WORKER+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw 0;return j}catch(e){toast(t('The AI is resting. Try again in a moment.','La IA está descansando. Inténtalo en un momento.'));return null}}
+async function moreAI(b){const{slot}=tomorrow(),label=b.textContent;b.disabled=true;b.textContent=t('Generating…','Generando…');
+ const j=await api('/products',{category:SLOTS[slot].c[0],count:8,exclude:pool(slot).map(p=>p.n)});
+ if(j?.products?.length){let id=Math.max(100000,...S.extra.map(p=>p.id+1));j.products.slice(0,8).forEach(x=>S.extra.push({id:id++,s:slot,b:String(x.b),n:String(x.n),ne:String(x.ne||x.n),p:Math.round(+x.p)||30,q:String(x.q),d:String(x.d||''),de:String(x.de||x.d||''),snd:'detent'}));S.extra=S.extra.slice(-60);delete S.champs[tomorrow().key];S.bracket=null;save();renderArena();toast(t('New contenders in the draw','Nuevos candidatos en el cuadro'))}
+ else{b.disabled=false;b.textContent=label}}
+const rvh=r=>r.map(x=>`<div class="rv"><b>${esc(x.title)}</b> <span aria-label="${+x.stars}/5">${'★'.repeat(Math.max(1,Math.min(5,Math.round(x.stars)||4)))}</span><br>${esc(x.text)} <span style="color:var(--g)">${esc(x.name)}</span></div>`).join('');
+async function rev(){const p=hero(),l=LANG;$('#rv').textContent=t('Writing the notes…','Escribiendo las notas…');const j=await api('/reviews',{title:p.b+' '+nm(p),lang:l});if(j?.reviews){S.rvs[p.id+l]=j.reviews;save()}render()}
+/* curator chat */
+const LOG=[];let QUIET=0,TALK=false;
+const CURATORS=['Alba','Bruno','Carla','Dario','Elsa','Franco','Gala'];
+const line=m=>`<div class="${m.k}"><b>${esc(m.u)}</b> ${esc(m.t)}</div>`;
+function push(u,tx,k=''){LOG.push({u,t:tx,k});if(LOG.length>40)LOG.shift();const c=$('#chat');if(!c)return;c.insertAdjacentHTML('beforeend',line(LOG.at(-1)));while(c.children.length>40)c.firstChild.remove();c.scrollTop=c.scrollHeight}
+function say(){if(Date.now()<QUIET||document.hidden)return;const M=LANG=='es'?['Qué bien suena','Reservado','Me lo pido para mi mesa','¿Cuánto pesa?','Ya casi llegamos al siguiente precio','Precioso en blanco','Mi voto de ayer ha ganado']:['That sound though','Committed','This one is going on my desk','How heavy is it?','Next price tier is close','Gorgeous on white','My pick from yesterday won'];push(['ines','marco','noa','leo_m','julia','teo','vera.k'][Math.random()*7|0],M[Math.random()*M.length|0])}
+async function talk(){const i=$('#say'),tx=i.value.trim();if(!tx||TALK)return;TALK=true;i.value='';QUIET=Date.now()+25000;push(t('You','Tú'),tx,'me');ga('curator_message');
+ const p=hero(),who=CURATORS[today().slot];if($('#typing'))$('#typing').textContent=who+t(' is typing…',' está escribiendo…');
+ const j=await api('/live',{seller:who,lang:LANG,product:{brand:p.b,name:p.n,price:priceAt(p,backers()),details:p.d},messages:LOG.filter(m=>m.k).slice(-10).map(m=>({role:m.k=='me'?'user':'assistant',content:m.t}))});
+ push(who+', '+t('curator','de sala'),j?.reply||t('The line dropped. Send it again.','Se cortó la línea. Envíalo otra vez.'),'host');if($('#typing'))$('#typing').textContent='';QUIET=Date.now()+12000;TALK=false}
+/* support chat */
+let CH=load('chat',[]),WAIT=false;
+function toggleCS(o){$('#cs').classList.toggle('on',o);if(o){ga('chat_open');renderCS();$('#ci').focus()}}
+function renderCS(){if(!CH.length)CH.push({r:'assistant',t:t("Hi, I'm Iris from Mono. How can I help?",'Hola, soy Iris, de Mono. ¿En qué te ayudo?')});
+ $('#cm').innerHTML=CH.map(m=>`<div class="mg ${m.r=='user'?'u':''}">${esc(m.t)}</div>`).join('')+(WAIT?'<div class="mg">…</div>':'');
+ $('#cq').innerHTML=CH.length<2?[t('Where is my order?','¿Dónde está mi pedido?'),t('I want to return it','Quiero devolverlo'),t('How does the duel work?','¿Cómo funciona el duelo?')].map(q=>`<button type="button" onclick="sendCS(this.textContent)">${q}</button>`).join(''):'';$('#cm').scrollTop=1e9;put('chat',CH.slice(-20))}
+const ctx=()=>{const p=hero();return`Customer: ${S.addrs[S.ai].n}. Today's object: ${p.b} ${p.n}, ${priceAt(p,backers())} USD, ${backers()} backers. Group tiers: ${tiers(p).map(x=>x[0]+' backers = '+x[1]).join(', ')}. One unit per person per day.\nOrders:\n`+(S.orders.slice(0,4).map(o=>`- ${o.id}: ${o.n}, unit ${o.unit}, ${o.price} USD, ${STG[stage(o)][0]}`).join('\n')||'none yet')};
+async function sendCS(tx){tx=(tx||'').trim();if(!tx||WAIT)return;$('#ci').value='';CH.push({r:'user',t:tx});WAIT=true;renderCS();ga('chat_message');
+ const j=await api('/chat',{messages:CH.slice(-12).map(m=>({role:m.r,content:m.t})),context:ctx(),lang:LANG});WAIT=false;CH.push({r:'assistant',t:j?.reply||t('I lost the connection. Send it again in a moment.','He perdido la conexión. Envíalo de nuevo en un momento.')});renderCS()}
+function chatOrder(id){closeS();toggleCS(true);sendCS(t('I have a question about order ','Tengo una duda sobre el pedido ')+id)}
+
+/* ---------- share, help, export ---------- */
+const isPhone=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function wa(txt){const q=encodeURIComponent(txt);if(isPhone())location.href='https://wa.me/?text='+q;else window.open('https://web.whatsapp.com/send?text='+q,'_blank','noopener')}
+function shareWA(id){const p=id!=null?find(id):hero();ga('share',{method:'whatsapp',item_name:p.n});
+ const head=id!=null?t("My champion for tomorrow on Mono:",'Mi campeón de mañana en Mono:'):t("Today's one object on Mono:",'El único objeto de hoy en Mono:');
+ wa(`${head}\n${p.b} ${nm(p)}\n${URL_APP}${p.id<100000?'?p='+p.id:''}`)}
+function peek(p){openS(`<h2>${esc(nm(p))}</h2><div class="plate">${ph(p)}</div><p style="margin-top:12px"><b>${esc(p.b)}</b>. ${esc(ds(p))}.</p><p>${L(SLOTS[p.s].c)}, ${money(p.p)}</p><button type="button" class="btn" style="margin-top:14px" onclick="closeS()">${t("See today's object",'Ver el objeto de hoy')}</button>`);hydrate()}
+const NEWS=[['Rest of World','https://restofworld.org/2026/south-korea-shopping-trend/'],['NerdWallet','https://www.nerdwallet.com/finance/news/dopamine-sites'],['QUT (Australia)','https://www.qut.edu.au/news/realfocus/why-people-are-ordering-fake-food-and-fashion-deliveries-on-free-dopamine-apps'],['ConsumerAffairs','https://www.consumeraffairs.com/news/shop-all-you-want-spend-absolutely-nothing-the-new-fake-shopping-trend-102126.html']];
+function openHelp(){ga('help_open');openS(`<div class="help"><h2>${t('One object. One day.','Un objeto. Un día.')}</h2>
+<p>${t('Mono swaps endless shelves for a single curated object every 24 hours.','Mono cambia las estanterías infinitas por un solo objeto elegido cada 24 horas.')}</p>
+<h3>${t('How it works','Cómo funciona')}</h3><ul>
+<li>${t('Each weekday has its own kind of object.','Cada día de la semana tiene su tipo de objeto.')}</li>
+<li>${t('The more backers, the lower the price: it drops at 500 and again at 1,000.','Cuantos más compradores, menor precio: baja al llegar a 500 y otra vez a 1.000.')}</li>
+<li>${t('Commit to one unit and print your numbered receipt.','Reserva una unidad e imprime tu ticket numerado.')}</li>
+<li>${t("Play tomorrow's duel: your champion takes your storefront at midnight.",'Juega el duelo de mañana: tu campeón ocupa tu escaparate a medianoche.')}</li></ul>
+<h3>${t('Dopamine shopping','Dopamine shopping')}</h3>
+<p>${t('A trend born in South Korea: enjoy the browsing, the choosing and the checkout while your wallet stays full. Everything here is simulated: objects, backers, votes, prices and orders. Free to play.','Una tendencia nacida en Corea del Sur: disfruta de mirar, elegir y pagar mientras tu cartera sigue llena. Aquí todo es simulado: objetos, compradores, votos, precios y pedidos. Es gratis.')}</p>
+<p>${t('Photos come from','Las fotos vienen de')} <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${t('A photo can be a close relative of the object.','Una foto puede ser de un objeto parecido.')}</p>
+<h3>${t('In the news','En las noticias')}</h3><ul>${NEWS.map(n=>`<li><a href="${n[1]}" target="_blank" rel="noopener noreferrer">${n[0]}</a></li>`).join('')}</ul>
+<button type="button" class="btn" style="width:100%;margin-top:14px" onclick="wa(t('One object a day, chosen by duel. Try Mono (all simulated):','Un objeto al día, elegido por duelo. Prueba Mono (todo simulado):')+'\\n'+URL_APP)">${t('Share Mono on WhatsApp','Compartir Mono por WhatsApp')}</button>
+<p style="text-align:center">${t('Created by','Creado por')} <a href="https://easylandx.github.io/" target="_blank" rel="noopener noreferrer">EasyLandX</a></p></div>`)}
+function exportCat(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,products:ALL()},null,1)],{type:'application/json'}));a.download='products.json';a.click();toast(ALL().length+t(' objects exported',' objetos exportados'))}
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e.h);e.h=setTimeout(()=>e.style.display='none',2600)}
+
+/* ---------- render ---------- */
+let DAY='';
+function headUpd(){$('#rcb').textContent=t('Receipts','Tickets')+' ('+S.orders.length+')';$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==LANG));$('#hb').setAttribute('aria-label',t('Help','Ayuda'))}
+function render(){DAY=today().key;document.documentElement.lang=LANG;weekH();headUpd();
+ $('#main').innerHTML=heroH()+`<section class="arena" id="duel">${arenaH()}</section>`;
+ $('#foot').innerHTML=`<div class="row"><button type="button" class="link" onclick="toggleCS(true)">${t('Customer service','Atención al cliente')}</button><button type="button" class="link" onclick="openHelp()">${t('How Mono works','Cómo funciona Mono')}</button><button type="button" class="link" onclick="exportCat()">${t('Export products.json','Exportar products.json')}</button>${INST?`<button type="button" class="link" onclick="install()">${t('Install app','Instalar la app')}</button>`:''}<span>Instagram: @mono.oneobject</span></div><p class="fine">${t('Mono is a simulated store: objects, brands, backers, votes, orders and the Instagram handle are invented. Everything is free to play.','Mono es una tienda simulada: objetos, marcas, compradores, votos, pedidos y el usuario de Instagram son inventados. Todo es gratis.')}</p>`;
+ $('#csn').textContent=t('Iris, Mono support','Iris, soporte de Mono');$('#csd').textContent=t('Demo: simulated agent powered by AI','Demo: agente simulado con IA');$('#ci').placeholder=t('Your message','Tu mensaje');$('#css').textContent=t('Send','Enviar');
+ $('#csx').setAttribute('aria-label',t('Close','Cerrar'));$('#csr').setAttribute('aria-label',t('New chat','Nueva conversación'));
+ groupUpd();hydrate();swipe();const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
+function setLang(l){if(l==LANG)return;LANG=l;put('lang',l);if(CH.length<=1)CH=[];LOG.length=0;closeS();render();if($('#cs').classList.contains('on'))renderCS();ga('language_change',{language:l})}
+let TK=0;
+function tick(){if(today().key!=DAY){LOG.length=0;closeS();render();return}$$('.clock-t').forEach(e=>e.textContent=hms(toMidnight()));if(++TK%5==0){const o=$('#ords');if(o)o.innerHTML=ordersH()}if(TK%15==0)groupUpd()}
+
+/* ---------- PWA ---------- */
+let INST=null;
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('mono-sw.js',{scope:'./'}).catch(()=>{}));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(P.length)render()});
+async function install(){if(!INST)return;INST.prompt();await INST.userChoice;INST=null;render()}
+
+/* ---------- start: products.json first, embedded copy as fallback ---------- */
+(async()=>{let j=null;try{const r=await fetch('products.json',{cache:'no-cache'});if(r.ok)j=await r.json()}catch(e){}
+ if(!j?.products?.length||[0,1,2,3,4,5,6].some(s=>j.products.filter(p=>p.s==s&&p.id<100000).length<16))j=JSON.parse($('#pmdata').textContent);
+ P=j.products.filter(p=>p.id<100000);render();setInterval(tick,1000);for(let i=0;i<3;i++){say()}setInterval(say,3200);
+ const sp=new URLSearchParams(location.search).get('p');if(sp!==null){const p=find(sp);if(p&&p.id!=hero().id)peek(p);history.replaceState(null,'',location.pathname+(PREVIEW!=null?'?day='+(PREVIEW+1):''))}})();
+</script></body></html>
