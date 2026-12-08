@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mono: one curated object every 24 hours, crowd-voted by duel</title>
-<meta name="description" content="One object a day, chosen by duel. A simulated store: free to play.">
+<title>Mono: one curated object every minute, crowd-voted by duel</title>
+<meta name="description" content="One object a minute, chosen by duel. A simulated store: free to play.">
 <link rel="canonical" href="https://easylandx.github.io/mono/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mono"><meta property="og:url" content="https://easylandx.github.io/mono/">
-<meta property="og:title" content="Mono: one curated object every 24 hours"><meta property="og:description" content="Today one object. Tomorrow, you pick it by duel. A simulated store: free to play.">
+<meta property="og:title" content="Mono: one curated object every minute"><meta property="og:description" content="One object right now. The next one, you pick by duel. A simulated store: free to play.">
 <meta property="og:image" content="https://easylandx.github.io/mono/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://easylandx.github.io/mono/og.png">
 <link rel="manifest" href="mono.webmanifest"><meta name="theme-color" content="#FFFFFF">
@@ -41,14 +41,15 @@ header{display:grid;grid-template-columns:auto 1fr auto;gap:16px 40px;align-item
 .ask{border:3px solid var(--k);padding:12px 14px;margin-top:12px}.ask h3{margin-bottom:4px}
 .clock{font-size:clamp(30px,4vw,52px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .clock{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.clock small{font-size:14px;font-weight:400;letter-spacing:0}
+.mbar{height:6px;background:var(--s);margin-top:10px}.mbar i{display:block;height:100%;width:0;background:var(--k);transition:width 1s linear}
 h1{grid-area:title;align-self:end;font-size:clamp(44px,6.2vw,92px);font-weight:700;letter-spacing:-.05em;line-height:.94;margin-top:20px;overflow-wrap:break-word;hyphens:auto;text-wrap:balance}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start}
 .plate{position:relative;aspect-ratio:1;max-width:max(320px,76vh);display:grid;place-items:center;background:var(--w)}
 .ph{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:var(--s)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.18);opacity:0;transition:opacity .4s}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 .ph img.in{opacity:1}.ph span{padding:12px;font-weight:700;letter-spacing:-.03em;font-size:clamp(18px,3vw,34px);line-height:1;text-align:center;color:#9a9a97}
-.plate.dark .ph{background:#1b1a18}.plate.dark img{filter:grayscale(1) contrast(1.4) brightness(.88)}
-.plate.dark .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 36% 30%,transparent 15%,rgba(0,0,0,.82) 78%)}
+.plate.dark .ph{background:#1b1a18}.plate.dark img{filter:contrast(1.12) brightness(.92)}
+.plate.dark .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 36% 30%,transparent 15%,rgba(0,0,0,.55) 82%)}
 .credit{font-size:11px;color:var(--g);margin-top:6px;min-height:16px;overflow-wrap:anywhere}
 .buy{display:flex;flex-direction:column;gap:20px}
 .brand{font-weight:700}.lead{font-size:22px;line-height:1.3;letter-spacing:-.01em;max-width:26ch}
@@ -80,9 +81,8 @@ h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
 .arena{margin-top:clamp(56px,9vw,140px);background:var(--k);color:var(--w);padding:clamp(36px,6vw,80px) 0}
 .ahead{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
 .ahead p{margin-top:10px;max-width:52ch;color:#bbb}
-.track{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:28px 0 8px}
-.track i{height:6px;background:#333}.track i.done{background:var(--w)}.track i.cur{background:var(--c)}
-.track i:nth-child(8),.track i:nth-child(12),.track i:nth-child(14){margin-right:10px}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:28px 0 8px}
+.track i{height:8px;background:#333}.track i.done{background:var(--w)}.track i.cur{background:var(--c)}
 .round{font-size:14px;color:#bbb;margin-bottom:16px}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,24px);touch-action:pan-y;position:relative;max-width:max(600px,108vh);user-select:none;-webkit-user-select:none}
 .duel img{-webkit-user-drag:none;pointer-events:none}
@@ -178,39 +178,42 @@ const LOC=()=>LANG=='es'?'es-ES':'en-GB';
 
 /* ---------- the week ---------- */
 const SLOTS=[
- {d:['Monday','Lunes'],c:['Desk Totem','Tótem Mesa']},
- {d:['Tuesday','Martes'],c:['Pocket Relic','Reliquia Bolsillo']},
- {d:['Wednesday','Miércoles'],c:['Kitchen Instrument','Instrumento Cocina']},
- {d:['Thursday','Jueves'],c:['Analog Audio','Audio Analógico']},
- {d:['Friday','Viernes'],c:['Domestic Ritual','Ritual Doméstico']},
- {d:['Saturday','Sábado'],c:['Field Oddity','Rareza Campo']},
- {d:['Sunday','Domingo'],c:['Wildcard Drop','Lanzamiento Sorpresa']}];
+ {c:['Desk Totem','Tótem Mesa']},
+ {c:['Pocket Relic','Reliquia Bolsillo']},
+ {c:['Kitchen Instrument','Instrumento Cocina']},
+ {c:['Analog Audio','Audio Analógico']},
+ {c:['Domestic Ritual','Ritual Doméstico']},
+ {c:['Field Oddity','Rareza Campo']},
+ {c:['Wildcard Drop','Lanzamiento Sorpresa']}];
 const L=a=>a[LANG=='es'?1:0];
-const PREVIEW=(()=>{const n=+new URLSearchParams(location.search).get('day');return n>=1&&n<=7?n-1:null})();
-const keyOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-/* TODAY: date key and slot (0 = Monday). ?day=1..7 previews another slot. */
-function today(){const d=new Date();let s=(d.getDay()+6)%7;if(PREVIEW!=null)d.setDate(d.getDate()+(PREVIEW-s+7)%7);return{key:keyOf(d),slot:(d.getDay()+6)%7,date:d}}
-function tomorrow(){const d=new Date(today().date);d.setDate(d.getDate()+1);return{key:keyOf(d),slot:(d.getDay()+6)%7}}
-const dayFrac=()=>{const d=new Date();return(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())/86400};
-const toMidnight=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);return Math.max(0,(m-d)/1000|0)};
-const hms=s=>[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
+/* One object per minute. Minute index = floor(epoch / 60 s); the 7 categories rotate with it. ?cat=1..7 pins a category. */
+const MIN=60000,pad=n=>String(n).padStart(2,'0');
+const PREVIEW=(()=>{const n=+new URLSearchParams(location.search).get('cat');return n>=1&&n<=7?n-1:null})();
+const keyOfIdx=i=>{const d=new Date(i*MIN);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const info=i=>({idx:i,key:keyOfIdx(i),slot:PREVIEW!=null?PREVIEW:((i%7)+7)%7,date:new Date(i*MIN)});
+const cur=()=>info(Math.floor(Date.now()/MIN)),nxt=()=>info(Math.floor(Date.now()/MIN)+1);
+const hhmm=d=>d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
+const toNext=()=>Math.max(1,Math.ceil((MIN-Date.now()%MIN)/1000));
+const ms=s=>pad(s/60|0)+':'+pad(s%60);
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return(h^(h>>>13))>>>0};
 
 /* ---------- state ---------- */
 let P=[];
-let S=Object.assign({orders:[],champs:{},heroes:{},bracket:null,extra:[],rvs:{},ai:0,pi:0,addrs:[{n:'Alex Imaginary',s:'42 Plinth Street',c:'00001 Gallery City'}]},load('state',{}));
-const save=()=>put('state',S);
+let S=Object.assign({orders:[],champs:{},heroes:{},bracket:null,extra:[],rvs:{},ai:0,pi:0,addrs:[{n:'Alex Imaginary',s:'42 Plinth Street',c:'00001 Gallery City'}]},load('state2',{}));
+const save=()=>put('state2',S);
 const ALL=()=>[...P,...S.extra],find=id=>ALL().find(p=>p.id==id);
 const pool=slot=>ALL().filter(p=>p.s==slot);
-/* Today's object: the champion you crowned yesterday, otherwise the (simulated) crowd's pick */
-function hero(){const{key,slot}=today();let p=find(S.heroes[key]);
- if(!p||p.s!=slot){p=find(S.champs[key]);if(!p||p.s!=slot){const l=P.filter(x=>x.s==slot);p=l[hash('crowd'+key)%l.length]}S.heroes[key]=p.id;save()}
+/* This minute's object: the champion you crowned in the previous minute, otherwise the (simulated) crowd's pick */
+const crowd=i=>{const sl=info(i).slot,b=P.filter(x=>x.s==sl),n=PREVIEW!=null?i:Math.floor(i/7);return shuffle(b,'perm'+Math.floor(n/b.length))[n%b.length]};
+function heroFor(c){let p=find(S.champs[c.key]);if(!p||p.s!=c.slot)p=crowd(c.idx);return p}
+function hero(){const c=cur();let p=find(S.heroes[c.key]);
+ if(!p||p.s!=c.slot){p=heroFor(c);S.heroes={[c.key]:p.id};const old=keyOfIdx(c.idx-5);Object.keys(S.champs).forEach(k=>{if(k<old)delete S.champs[k]});save()}
  return p}
 const order=key=>S.orders.find(o=>o.key==key);
 
 /* ---------- group price ---------- */
 const tiers=p=>[[100,p.p],[500,Math.round(p.p*.81)],[1000,Math.round(p.p*.6)]];
-function backers(){const{key}=today(),n=Math.min(999,Math.max(12,Math.floor(40+975*Math.pow(dayFrac(),.75))+hash(key)%40-20));const o=order(key);return o?Math.max(n,o.unit):n}
+function backers(){const{key}=cur(),f=(Date.now()%MIN)/MIN,n=Math.min(999,Math.max(12,Math.floor(40+975*Math.pow(f,.75))+hash(key)%40-20));const o=order(key);return o?Math.max(n,o.unit):n}
 const priceAt=(p,n)=>{const T=tiers(p);return n>=1000?T[2][1]:n>=500?T[1][1]:T[0][1]};
 const money=n=>LANG=='es'?n.toLocaleString('es-ES')+' $':'$'+n.toLocaleString('en-US');
 const num=n=>n.toLocaleString(LANG=='es'?'de-DE':'en-US');
@@ -247,7 +250,7 @@ function play(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)(
 let MT;function meter(){const n=$('.needle');if(!n)return;clearInterval(MT);let i=0;MT=setInterval(()=>{n.style.transform=`rotate(${i++<16?-30+Math.random()*68:-42}deg)`;if(i>16)clearInterval(MT)},95)}
 
 /* ---------- page ---------- */
-function weekH(){const s=today().slot;$('#week').innerHTML=SLOTS.map((x,i)=>`<div class="${i==s?'now':''}" ${i==s?'aria-current="date"':''}><b>${L(x.d).slice(0,3)}</b><span>${esc(L(x.c))}</span></div>`).join('')}
+function weekH(){const s=cur().slot;$('#week').innerHTML=SLOTS.map((x,i)=>`<div class="${i==s?'now':''}" ${i==s?'aria-current="true"':''}><b>${pad(i+1)}</b><span>${esc(L(x.c))}</span></div>`).join('')}
 const soundLabel=(p,s)=>s==0?t('Click to hear the brass detent','Pulsa y escucha el clic del latón'):s==3?t('Audition object','Escuchar el objeto'):t('Hear the object','Escuchar el objeto');
 function scaleSvg(p){const k=3,w=p.mm*k,cw=85.6*k,W=Math.max(w,cw)+4;
  return`<svg viewBox="0 0 ${W} 232" role="img" aria-label="${t('Size comparison with a bank card','Comparación de tamaño con una tarjeta')}"><rect x="2" y="2" width="${cw}" height="${54*k}" rx="9" fill="none" stroke="#000" stroke-width="2"/><text x="14" y="26" font-size="14">${t('Bank card, 86 mm','Tarjeta bancaria, 86 mm')}</text><rect x="2" y="180" width="${w}" height="22" fill="#000"/><text x="2" y="224" font-size="14">${esc(nm(p))}, ${p.mm} mm</text></svg>`}
@@ -257,90 +260,90 @@ function hookH(p,s){
   [t('Pocket scale','A escala de bolsillo'),esc(ds(p))+'.',p.mm?scaleSvg(p):`<div class="big">${t('Fits in a pocket','Cabe en el bolsillo')}</div>`],
   [t('Radical specialisation','Especialización radical'),t('A whole day of storefront for a tool with a single task.','Un escaparate entero, un día entero, para una herramienta de una sola tarea.'),`<div class="big">${esc(ds(p))}</div>`],
   [t('Audition the object','Escucha el objeto'),esc(ds(p))+'.',`<div class="vu"><svg viewBox="0 0 300 160" aria-hidden="true"><path d="M30 130A140 140 0 0 1 270 130" fill="none" stroke="#000" stroke-width="3"/>${[...Array(13)].map((_,i)=>{const a=(-60+i*10)*Math.PI/180;return`<line x1="${150+118*Math.sin(a)}" y1="${150-118*Math.cos(a)}" x2="${150+132*Math.sin(a)}" y2="${150-132*Math.cos(a)}" stroke="#000" stroke-width="${i>9?5:2}"/>`}).join('')}<line class="needle" x1="150" y1="150" x2="150" y2="34" stroke="#000" stroke-width="3"/><circle cx="150" cy="150" r="9"/></svg><button type="button" class="btn" onclick="play('${p.snd}')">${t('Audition object','Escuchar el objeto')}</button></div>`],
-  [t('Gone at midnight','Desaparece a medianoche'),esc(ds(p))+'.',`<div class="big clock-t">${hms(toMidnight())}</div>`],
+  [t('Gone in 60 seconds','Desaparece en 60 segundos'),esc(ds(p))+'.',`<div class="big clock-t">${ms(toNext())}</div>`],
   [t('Field instrument','Instrumento de campo'),esc(ds(p))+'.',`<div class="big">${t('Zero batteries.<br>Zero apps.<br>100-year lifespan.','Cero pilas.<br>Cero apps.<br>100 años de vida.')}</div>`],
-  [t('Sunday wildcard','Comodín del domingo'),t("Picked by Saturday's chaotic community bracket.",'Elegido en el caótico torneo del sábado.'),`<div class="big">${esc(ds(p))}</div>`]][s];
+  [t('Wildcard drop','Lanzamiento sorpresa'),t('Picked by the chaotic community bracket.','Elegido en el caótico torneo de la comunidad.'),`<div class="big">${esc(ds(p))}</div>`]][s];
  return`<section class="hook"><div><h2>${H[0]}</h2><p>${H[1]}</p></div>${H[2]}</section>`}
-function heroH(){const{slot,key}=today(),p=hero(),yours=S.champs[key]==p.id;
+function heroH(){const{slot,key,date}=cur(),p=hero(),yours=S.champs[key]==p.id;
  return`<section class="wrap">
  <div class="top-grid">
-  <p class="when">${L(SLOTS[slot].d)}: ${esc(L(SLOTS[slot].c))}${PREVIEW!=null?' ('+t('preview','vista previa')+')':''}</p>
-  <div class="side"><div class="clock"><span class="clock-t">${hms(toMidnight())}</span><small>${t('until midnight','hasta medianoche')}</small></div>
+  <p class="when">${hhmm(date)} · ${esc(L(SLOTS[slot].c))}${PREVIEW!=null?' ('+t('preview','vista previa')+')':''}</p>
+  <div class="side"><div class="clock"><span class="clock-t">${ms(toNext())}</span><small>${t('until the next object','hasta el próximo objeto')}</small></div><div class="mbar"><i id="mb" style="width:${(Date.now()%MIN)/600}%"></i></div>
   <div class="ask"><h3>${t('Ask the curator','Pregunta sobre el objeto')}</h3><div id="chat">${LOG.map(line).join('')}</div><div id="typing"></div><form class="line" onsubmit="event.preventDefault();talk()"><input id="say" maxlength="200" autocomplete="off" aria-label="${t('Your question','Tu pregunta')}" placeholder="${t('Your question','Tu pregunta')}"><button class="btn">${t('Send','Enviar')}</button></form></div></div>
   <h1 lang="${LANG}">${esc(nm(p))}</h1>
  </div>
  <div class="hero">
   <div><div class="plate ${slot==4?'dark':''}">${ph(p).replace('class="ph"','class="ph" data-credit="cred"')}</div><div class="credit" id="cred"></div></div>
   <div class="buy">
-   <div><div class="brand">${esc(p.b)}</div><p class="lead">${esc(ds(p))}.</p>${yours?`<p>${t('You crowned this one yesterday.','Lo coronaste ayer.')}</p>`:''}</div>
+   <div><div class="brand">${esc(p.b)}</div><p class="lead">${esc(ds(p))}.</p>${yours?`<p>${t('You crowned this one a minute ago.','Lo coronaste hace un minuto.')}</p>`:''}</div>
    <div id="group"></div>
    <div class="acts"><button type="button" class="btn" id="commit" onclick="checkout()"></button><button type="button" class="btn ghost" onclick="play('${p.snd}')">${soundLabel(p,slot)}</button></div>
-   <div class="row"><button type="button" class="link" onclick="shareWA()">${t('Share on WhatsApp','Compartir por WhatsApp')}</button><a class="link" href="#duel">${t("Vote for tomorrow's object",'Vota el objeto de mañana')}</a></div>
+   <div class="row"><button type="button" class="link" onclick="shareWA()">${t('Share on WhatsApp','Compartir por WhatsApp')}</button><a class="link" href="#duel">${t('Vote for the next object','Vota el próximo objeto')}</a></div>
   </div>
  </div>
  ${hookH(p,slot)}
  <div class="floor">
   <div><h3>${t('Collector notes','Notas de coleccionistas')}</h3><div id="rv">${S.rvs[p.id+LANG]?rvh(S.rvs[p.id+LANG]):`<p>${t('Simulated notes from other backers, written by AI.','Notas simuladas de otros compradores, escritas con IA.')}</p><p style="margin-top:12px"><button type="button" class="btn ghost" onclick="rev()">${t('Write the notes','Escribir las notas')}</button></p>`}</div></div>
  </div></section>`}
-function groupUpd(){const g=$('#group');if(!g)return;const p=hero(),n=backers(),o=order(today().key),now=priceAt(p,n),T=tiers(p);
+function groupUpd(){const g=$('#group');if(!g)return;const p=hero(),n=backers(),o=order(cur().key),now=priceAt(p,n),T=tiers(p);
  /* three equal segments: 0-100, 100-500, 500-1000 */
  const w=n<100?n/100*33.33:n<500?33.33+(n-100)/400*33.33:66.66+(n-500)/500*33.34;
- g.innerHTML=`<div class="price"><b>${money(now)}</b>${now<p.p?`<s>${money(p.p)}</s>`:''}</div><p style="margin:6px 0 10px">${num(n)} ${t('backers today','compradores hoy')}${n<1000?`, ${num((n<500?500:1000)-n)} ${t('to unlock','para desbloquear')} ${money(T[n<500?1:2][1])}`:''}</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="${n}"><i style="width:${w}%"></i><em style="left:33.33%"></em><em style="left:66.66%"></em></div><div class="tiers">${T.map(([k,v])=>`<div class="${n>=k?'on':''}"><b>${money(v)}</b>${num(k)} ${t('backers','compradores')}</div>`).join('')}</div>`;
- const b=$('#commit');if(b){b.textContent=o?`${t('Choice made: unit','Elección hecha: unidad')} #${String(o.unit).padStart(4,'0')}`:`${t("Commit to today's drop",'Quiero el objeto de hoy')}, ${money(now)}`;b.onclick=o?()=>receipt(o.id):checkout}}
+ g.innerHTML=`<div class="price"><b>${money(now)}</b>${now<p.p?`<s>${money(p.p)}</s>`:''}</div><p style="margin:6px 0 10px">${num(n)} ${t('backers this minute','compradores este minuto')}${n<1000?`, ${num((n<500?500:1000)-n)} ${t('to unlock','para desbloquear')} ${money(T[n<500?1:2][1])}`:''}</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="${n}"><i style="width:${w}%"></i><em style="left:33.33%"></em><em style="left:66.66%"></em></div><div class="tiers">${T.map(([k,v])=>`<div class="${n>=k?'on':''}"><b>${money(v)}</b>${num(k)} ${t('backers','compradores')}</div>`).join('')}</div>`;
+ const b=$('#commit');if(b){b.textContent=o?`${t('Choice made: unit','Elección hecha: unidad')} #${String(o.unit).padStart(4,'0')}`:`${t("Commit to this minute's drop",'Quiero el objeto de este minuto')}, ${money(now)}`;b.onclick=o?()=>receipt(o.id):checkout}}
 
 /* ---------- checkout, receipt, orders ---------- */
 const PAY=[['Visa ending in 4242 (imaginary)','Visa acabada en 4242 (imaginaria)'],['Mono gallery card (imaginary)','Tarjeta Mono Gallery (imaginaria)'],['Pay with a handshake','Pago con un apretón de manos']];
-let LASTF=null;
-function openS(h,cls=''){if(!$('#ov').classList.contains('on'))LASTF=document.activeElement;$('#sheet').className='sheet '+cls;$('#sheet').innerHTML=`<button type="button" class="x" onclick="closeS()" aria-label="${t('Close','Cerrar')}">×</button>${h}`;$('#ov').classList.add('on');document.body.style.overflow='hidden';$('#sheet .x').focus()}
-function closeS(){$('#ov').classList.remove('on');document.body.style.overflow='';LASTF?.focus?.()}
-function checkout(){const p=hero();if(order(today().key))return;ga('begin_checkout',{item_name:p.n});
+let LASTF=null,SK='';
+function openS(h,cls='',kind=''){SK=kind;if(!$('#ov').classList.contains('on'))LASTF=document.activeElement;$('#sheet').className='sheet '+cls;$('#sheet').innerHTML=`<button type="button" class="x" onclick="closeS()" aria-label="${t('Close','Cerrar')}">×</button>${h}`;$('#ov').classList.add('on');document.body.style.overflow='hidden';$('#sheet .x').focus()}
+function closeS(){SK='';$('#ov').classList.remove('on');document.body.style.overflow='';LASTF?.focus?.()}
+function checkout(){const p=hero();if(order(cur().key))return;ga('begin_checkout',{item_name:p.n});
  openS(`<h2>${t('One unit, yours','Una unidad para ti')}</h2><p><b>${esc(p.b)}</b> ${esc(nm(p))}</p>
  <h3>${t('Deliver to','Enviar a')}</h3>${S.addrs.map((a,i)=>`<label class="opt"><input type="radio" name="ad" ${i==S.ai?'checked':''} onchange="S.ai=${i};save()"><span><b>${esc(a.n)}</b><br>${esc(a.s)}, ${esc(a.c)}</span></label>`).join('')}
  <details><summary class="link">${t('Add another address','Añadir otra dirección')}</summary><div class="f"><input id="an" placeholder="${t('Full name','Nombre y apellidos')}"><input id="as" placeholder="${t('Street','Calle y número')}"><input id="ac" placeholder="${t('Postcode and city','Código postal y ciudad')}"><button type="button" class="btn ghost" onclick="addAddr()">${t('Use this address','Usar esta dirección')}</button></div></details>
  <h3>${t('Payment','Pago')}</h3>${PAY.map((x,i)=>`<label class="opt"><input type="radio" name="pm" ${i==S.pi?'checked':''} onchange="S.pi=${i};save()">${L(x)}</label>`).join('')}
  <div style="margin-top:18px"><div class="sum"><span>${t('Shipping','Envío')}</span><span>${t('Free','Gratis')}</span></div><div class="sum t"><span>Total</span><span>${money(priceAt(p,backers()+1))}</span></div></div>
  <p style="font-size:13px;margin:8px 0 14px">${t('A simulated order: your money stays with you.','Pedido simulado: tu dinero se queda contigo.')}</p>
- <button type="button" class="btn" style="width:100%" onclick="commit()">${t('Commit and print my receipt','Confirmar e imprimir mi ticket')}</button>`)}
+ <button type="button" class="btn" style="width:100%" onclick="commit()">${t('Commit and print my receipt','Confirmar e imprimir mi ticket')}</button>`,'','checkout')}
 function addAddr(){const n=$('#an').value.trim(),s=$('#as').value.trim(),c=$('#ac').value.trim();if(!n||!s)return toast(t('Add a name and a street','Escribe un nombre y una calle'));S.addrs.push({n,s,c});S.ai=S.addrs.length-1;save();checkout()}
-function commit(){const p=hero(),{key}=today();if(order(key))return;const unit=Math.min(1000,backers()+1),a=S.addrs[S.ai],price=priceAt(p,unit);
- const o={id:'M'+key.replace(/-/g,'')+'-'+String(unit).padStart(4,'0'),key,pid:p.id,b:p.b,n:p.n,ne:p.ne,unit,price,t:Date.now(),left:toMidnight(),a:a.n+', '+a.s,pay:S.pi};
- S.orders.unshift(o);save();play('snick');ga('purchase',{transaction_id:o.id,currency:'USD',value:price});groupUpd();headUpd();receipt(o.id)}
+function commit(){const p=hero(),{key}=cur();if(order(key))return;const unit=Math.min(1000,backers()+1),a=S.addrs[S.ai],price=priceAt(p,unit);
+ const o={id:'M'+key.replace(/\D/g,'')+'-'+String(unit).padStart(4,'0'),key,pid:p.id,b:p.b,n:p.n,ne:p.ne,unit,price,t:Date.now(),left:toNext(),a:a.n+', '+a.s,pay:S.pi};
+ S.orders.unshift(o);S.orders=S.orders.slice(0,60);save();play('snick');ga('purchase',{transaction_id:o.id,currency:'USD',value:price});groupUpd();headUpd();receipt(o.id)}
 function bars(s){let x=0,o='';for(const ch of s.replace(/\D/g,'')){const n=+ch;[1+n%3,1+(n>>1)%2,2].forEach(w=>{o+=`<rect x="${x}" width="${w}" height="40"/>`;x+=w+2})}return`<svg viewBox="0 0 ${x} 40" preserveAspectRatio="none" aria-hidden="true">${o}</svg>`}
 function receipt(id){const o=S.orders.find(x=>x.id==id);if(!o)return;const d=new Date(o.t),r=(a,b)=>`<div class="sum"><span>${a}</span><span>${b}</span></div>`;
  openS(`<div class="rcpt"><div class="end" style="font-size:20px">MONO</div><hr><div class="unit">${t('UNIT','UNIDAD')} #${String(o.unit).padStart(4,'0')} ${t('OF','DE')} ${num(1000)}</div><hr>
  <div><b>${esc(o.b)}</b><br>${esc(nm(o))}</div>${r(t('Price','Precio'),money(o.price))}${r(t('Shipping','Envío'),t('Free','Gratis'))}<hr>
- ${r(t('Claimed','Reservado'),d.toLocaleDateString(LOC())+' '+d.toTimeString().slice(0,8))}${r(t('Beat midnight by','Antes de medianoche'),hms(o.left))}
+ ${r(t('Claimed','Reservado'),d.toLocaleDateString(LOC())+' '+d.toTimeString().slice(0,8))}${r(t('Beat the clock by','Antes del cambio'),ms(o.left))}
  <div>${t('To','Para')}: ${esc(o.a)}</div><div>${L(PAY[o.pay]||PAY[0])}</div>${bars(o.id)}<div class="end" style="font-weight:400">${o.id}</div><hr>
- <div class="end">${t('One Choice Made — Return Tomorrow at 00:00 for the Next Champion','Una elección hecha. Vuelve mañana a las 00:00 por el próximo campeón')}</div></div>
+ <div class="end">${t('One Choice Made — Return in the Next Minute for the Next Champion','Una elección hecha. Vuelve en el próximo minuto por el próximo campeón')}</div></div>
  <div class="row noprint" style="justify-content:center;margin-top:16px"><button type="button" class="link" onclick="print()">${t('Print receipt','Imprimir ticket')}</button><button type="button" class="link" onclick="openOrders()">${t('All my receipts','Todos mis tickets')}</button></div>`);ga('view_receipt')}
 /* demo speed: Preparing > Shipped > Out for delivery > Delivered in about 2½ minutes */
 const stage=o=>{const s=(Date.now()-o.t)/1000;return s>150?3:s>100?2:s>40?1:0};
 const STG=[['Preparing','Preparando'],['Shipped','Enviado'],['On its way','En reparto'],['Delivered','Entregado']];
 function openOrders(){openS(`<h2>${t('My receipts','Mis tickets')}</h2><div id="ords">${ordersH()}</div>`)}
-function ordersH(){return S.orders.map(o=>{const k=stage(o);return`<div class="ord"><b>${esc(o.b)}</b> ${esc(nm(o))}<br>${t('Unit','Unidad')} #${String(o.unit).padStart(4,'0')}, ${money(o.price)}, ${new Date(o.t).toLocaleDateString(LOC(),{day:'numeric',month:'long'})}<div class="steps">${STG.map((x,i)=>`<div class="${i<=k?'on':''}">${L(x)}</div>`).join('')}</div><div class="row"><button type="button" class="link" onclick="receipt('${o.id}')">${t('View receipt','Ver ticket')}</button><button type="button" class="link" onclick="chatOrder('${o.id}')">${t('Ask about this order','Consultar este pedido')}</button></div></div>`}).join('')||`<p>${t("Your first receipt is waiting. Commit to today's object to print it.",'Tu primer ticket te espera. Reserva el objeto de hoy para imprimirlo.')}</p>`}
+function ordersH(){return S.orders.map(o=>{const k=stage(o);return`<div class="ord"><b>${esc(o.b)}</b> ${esc(nm(o))}<br>${t('Unit','Unidad')} #${String(o.unit).padStart(4,'0')}, ${money(o.price)}, ${new Date(o.t).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}<div class="steps">${STG.map((x,i)=>`<div class="${i<=k?'on':''}">${L(x)}</div>`).join('')}</div><div class="row"><button type="button" class="link" onclick="receipt('${o.id}')">${t('View receipt','Ver ticket')}</button><button type="button" class="link" onclick="chatOrder('${o.id}')">${t('Ask about this order','Consultar este pedido')}</button></div></div>`}).join('')||`<p>${t("Your first receipt is waiting. Commit to the current object to print it.",'Tu primer ticket te espera. Reserva el objeto actual para imprimirlo.')}</p>`}
 
 /* ---------- tomorrow's 1v1 bracket ---------- */
 let LOCK=false;
 const shuffle=(a,seed)=>a.map(x=>[hash(seed+':'+x.id),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-function bracket(){const{key,slot}=tomorrow();let B=S.bracket;
- if(!B||B.key!=key||B.ids.some(i=>!find(i))){const extra=shuffle(S.extra.filter(p=>p.s==slot),key).slice(0,8),base=shuffle(P.filter(p=>p.s==slot),key).slice(0,16-extra.length);B=S.bracket={key,slot,ids:shuffle([...extra,...base],'draw'+key).map(p=>p.id),picks:[]};save()}
+function bracket(){const n=nxt(),{key,slot}=n;let B=S.bracket;
+ if(!B||B.key!=key||B.ids.length!=4||B.ids.some(i=>!find(i))){const extra=shuffle(S.extra.filter(p=>p.s==slot),key).slice(0,2),c=crowd(n.idx),base=[c,...shuffle(P.filter(p=>p.s==slot&&p.id!=c.id),key)].slice(0,4-extra.length);B=S.bracket={key,slot,ids:shuffle([...extra,...base],'draw'+key).map(p=>p.id),picks:[]};save()}
  return B}
-/* duel number i (0..14): the first 8 come from the draw, the rest from earlier winners */
+/* duel number i (0..2): the first 2 come from the draw, the final from the two winners */
 function pairOf(B,i){const all=[...B.ids,...B.picks];return[all[i*2],all[i*2+1]]}
 /* simulated crowd share, in percent, for the first object of a pair */
 function share(key,a,b){const x=22+hash(key+Math.min(a,b)+'v'+Math.max(a,b))%57;return a<b?x:100-x}
-const roundName=i=>i<8?t(`Round of 16, duel ${i+1} of 8`,`Octavos, duelo ${i+1} de 8`):i<12?t(`Quarter-final ${i-7} of 4`,`Cuartos de final, ${i-7} de 4`):i<14?t(`Semi-final ${i-11} of 2`,`Semifinal ${i-11} de 2`):t('The final','La final');
+const roundName=i=>i<2?t(`Semi-final ${i+1} of 2`,`Semifinal ${i+1} de 2`):t('The final','La final');
 function arenaH(){const B=bracket(),i=B.picks.length,tm=SLOTS[B.slot];
  let body;
- if(i<15){const[a,b]=pairOf(B,i).map(find);const card=(p,side)=>`<button type="button" class="card" data-side="${side}" onclick="pick(${side})">${ph(p)}<strong>${esc(nm(p))}</strong><small>${esc(p.b)}, ${money(p.p)}</small><span class="vote"></span></button>`;
+ if(i<3){const[a,b]=pairOf(B,i).map(find);const card=(p,side)=>`<button type="button" class="card" data-side="${side}" onclick="pick(${side})">${ph(p)}<strong>${esc(nm(p))}</strong><small>${esc(p.b)}, ${money(p.p)}</small><span class="vote"></span></button>`;
   body=`<div class="round">${roundName(i)}. ${t('Left or right? Tap, swipe or use the arrow keys.','¿Izquierda o derecha? Toca, desliza o usa las flechas.')}</div><div class="duel" id="dz">${card(a,0)}<span class="or">${t('or','o')}</span>${card(b,1)}</div>`}
- else{const p=find(B.picks[14]);body=`<div class="win">${ph(p)}<div><h2>${esc(nm(p))}</h2><p style="margin:12px 0 20px">${t(`Your sole survivor. It takes over your storefront on ${L(tm.d)} at 00:00.`,`Tu único superviviente. Ocupará tu escaparate el ${L(tm.d).toLowerCase()} a las 00:00.`)}</p><div class="row"><button type="button" class="btn" onclick="shareWA(${p.id})">${t('Share my champion','Compartir mi campeón')}</button><button type="button" class="link" onclick="redo()">${t('Vote again','Votar otra vez')}</button></div></div></div>`}
- return`<div class="wrap"><div class="ahead"><div><h2>${t("Tomorrow's duel",'El duelo de mañana')}: ${esc(L(tm.c))}</h2><p>${t('Sixteen objects, fifteen duels, one survivor. The crowd shown is simulated.','Dieciséis objetos, quince duelos, un superviviente. El público es simulado.')}</p></div><button type="button" class="link" onclick="moreAI(this)">${t('Add AI contenders','Añadir candidatos con IA')}</button></div><div class="track" aria-hidden="true">${[...Array(15)].map((_,k)=>`<i class="${k<i?'done':k==i?'cur':''}"></i>`).join('')}</div>${body}</div>`}
+ else{const p=find(B.picks[2]);body=`<div class="win">${ph(p)}<div><h2>${esc(nm(p))}</h2><p style="margin:12px 0 20px">${t(`Your sole survivor. It takes over the screen at ${hhmm(nxt().date)}.`,`Tu único superviviente. Ocupará la pantalla a las ${hhmm(nxt().date)}.`)}</p><div class="row"><button type="button" class="btn" onclick="shareWA(${p.id})">${t('Share my champion','Compartir mi campeón')}</button><button type="button" class="link" onclick="redo()">${t('Vote again','Votar otra vez')}</button></div></div></div>`}
+ return`<div class="wrap"><div class="ahead"><div><h2>${t("Next minute's duel",'El duelo del próximo minuto')} (${hhmm(nxt().date)}): ${esc(L(tm.c))}</h2><p>${t('Four objects, three quick duels, one survivor. The crowd shown is simulated.','Cuatro objetos, tres duelos rápidos, un superviviente. El público es simulado.')}</p></div><button type="button" class="link" onclick="moreAI(this)">${t('Add AI contenders','Añadir candidatos con IA')}</button></div><div class="track" aria-hidden="true">${[...Array(3)].map((_,k)=>`<i class="${k<i?'done':k==i?'cur':''}"></i>`).join('')}</div>${body}</div>`}
 function renderArena(){const a=$('#duel');if(!a)return;a.innerHTML=arenaH();hydrate();swipe()}
-function pick(side){if(LOCK)return;const B=bracket(),i=B.picks.length;if(i>=15)return;LOCK=true;
+function pick(side){if(LOCK)return;const B=bracket(),i=B.picks.length;if(i>=3)return;LOCK=true;
  const ids=pairOf(B,i),s=share(B.key,...ids),pc=[s,100-s];play('stamp');
  $$('.duel .card').forEach((c,k)=>{c.disabled=true;c.classList.toggle('pick',k==side);c.querySelector('.vote').innerHTML=`<b>${pc[k]} %</b><div class="bar"><i></i></div>`+(k==side?`<span class="stamp" style="display:inline-block;margin-top:8px">${t('Your vote','Tu voto')}</span>`:'');requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelector('.bar i').style.width=pc[k]+'%'))});
- setTimeout(()=>{LOCK=false;if(S.bracket!==B||B.picks.length!=i)return;B.picks.push(ids[side]);if(B.picks.length==15){S.champs[B.key]=ids[side];delete S.heroes[B.key];ga('champion_crowned',{item_name:find(ids[side]).n})}save();renderArena()},1500)}
+ setTimeout(()=>{LOCK=false;if(S.bracket!==B||B.picks.length!=i)return;B.picks.push(ids[side]);if(B.picks.length==3){S.champs[B.key]=ids[side];delete S.heroes[B.key];ga('champion_crowned',{item_name:find(ids[side]).n})}save();renderArena()},1100)}
 function redo(){const B=bracket();B.picks=[];delete S.champs[B.key];save();renderArena()}
 function swipe(){const z=$('#dz');if(!z)return;let x=null,y;z.onpointerdown=e=>{x=e.clientX;y=e.clientY};z.onpointercancel=()=>x=null;
  z.onpointerup=e=>{if(x==null)return;const dx=e.clientX-x,dy=e.clientY-y;x=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){z.dataset.sw=Date.now();pick(dx<0?0:1)}};
@@ -350,9 +353,9 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#cs').classList.contain
 
 /* ---------- AI (worker) ---------- */
 async function api(path,body){try{const r=await fetch(WORKER+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw 0;return j}catch(e){toast(t('The AI is resting. Try again in a moment.','La IA está descansando. Inténtalo en un momento.'));return null}}
-async function moreAI(b){const{slot}=tomorrow(),label=b.textContent;b.disabled=true;b.textContent=t('Generating…','Generando…');
+async function moreAI(b){const{slot}=nxt(),label=b.textContent;b.disabled=true;b.textContent=t('Generating…','Generando…');
  const j=await api('/products',{category:SLOTS[slot].c[0],count:8,exclude:pool(slot).map(p=>p.n)});
- if(j?.products?.length){let id=Math.max(100000,...S.extra.map(p=>p.id+1));j.products.slice(0,8).forEach(x=>S.extra.push({id:id++,s:slot,b:String(x.b),n:String(x.n),ne:String(x.ne||x.n),p:Math.round(+x.p)||30,q:String(x.q),d:String(x.d||''),de:String(x.de||x.d||''),snd:'detent'}));S.extra=S.extra.slice(-60);delete S.champs[tomorrow().key];S.bracket=null;save();renderArena();toast(t('New contenders in the draw','Nuevos candidatos en el cuadro'))}
+ if(j?.products?.length){let id=Math.max(100000,...S.extra.map(p=>p.id+1));j.products.slice(0,8).forEach(x=>S.extra.push({id:id++,s:slot,b:String(x.b),n:String(x.n),ne:String(x.ne||x.n),p:Math.round(+x.p)||30,q:String(x.q),d:String(x.d||''),de:String(x.de||x.d||''),snd:'detent'}));S.extra=S.extra.slice(-60);delete S.champs[nxt().key];S.bracket=null;save();renderArena();toast(t('New contenders in the draw','Nuevos candidatos en el cuadro'))}
  else{b.disabled=false;b.textContent=label}}
 const rvh=r=>r.map(x=>`<div class="rv"><b>${esc(x.title)}</b> <span aria-label="${+x.stars}/5">${'★'.repeat(Math.max(1,Math.min(5,Math.round(x.stars)||4)))}</span><br>${esc(x.text)} <span style="color:var(--g)">${esc(x.name)}</span></div>`).join('');
 async function rev(){const p=hero(),l=LANG;$('#rv').textContent=t('Writing the notes…','Escribiendo las notas…');const j=await api('/reviews',{title:p.b+' '+nm(p),lang:l});if(j?.reviews){S.rvs[p.id+l]=j.reviews;save()}render()}
@@ -361,9 +364,9 @@ const LOG=[];let QUIET=0,TALK=false;
 const CURATORS=['Alba','Bruno','Carla','Dario','Elsa','Franco','Gala'];
 const line=m=>`<div class="${m.k}"><b>${esc(m.u)}</b> ${esc(m.t)}</div>`;
 function push(u,tx,k=''){LOG.push({u,t:tx,k});if(LOG.length>40)LOG.shift();const c=$('#chat');if(!c)return;c.insertAdjacentHTML('beforeend',line(LOG.at(-1)));while(c.children.length>40)c.firstChild.remove();c.scrollTop=c.scrollHeight}
-function say(){if(Date.now()<QUIET||document.hidden)return;const M=LANG=='es'?['Qué bien suena','Reservado','Me lo pido para mi mesa','¿Cuánto pesa?','Ya casi llegamos al siguiente precio','Precioso en blanco','Mi voto de ayer ha ganado']:['That sound though','Committed','This one is going on my desk','How heavy is it?','Next price tier is close','Gorgeous on white','My pick from yesterday won'];push(['ines','marco','noa','leo_m','julia','teo','vera.k'][Math.random()*7|0],M[Math.random()*M.length|0])}
+function say(){if(Date.now()<QUIET||document.hidden)return;const M=LANG=='es'?['Qué bien suena','Reservado','Me lo pido para mi mesa','¿Cuánto pesa?','Ya casi llegamos al siguiente precio','Precioso en blanco','Mi voto del minuto pasado ha ganado']:['That sound though','Committed','This one is going on my desk','How heavy is it?','Next price tier is close','Gorgeous on white','My pick from a minute ago won'];push(['ines','marco','noa','leo_m','julia','teo','vera.k'][Math.random()*7|0],M[Math.random()*M.length|0])}
 async function talk(){const i=$('#say'),tx=i.value.trim();if(!tx||TALK)return;TALK=true;i.value='';QUIET=Date.now()+25000;push(t('You','Tú'),tx,'me');ga('curator_message');
- const p=hero(),who=CURATORS[today().slot];if($('#typing'))$('#typing').textContent=who+t(' is typing…',' está escribiendo…');
+ const p=hero(),who=CURATORS[cur().slot];if($('#typing'))$('#typing').textContent=who+t(' is typing…',' está escribiendo…');
  const j=await api('/live',{seller:who,lang:LANG,product:{brand:p.b,name:p.n,price:priceAt(p,backers()),details:p.d},messages:LOG.filter(m=>m.k).slice(-10).map(m=>({role:m.k=='me'?'user':'assistant',content:m.t}))});
  push(who+', '+t('curator','de sala'),j?.reply||t('The line dropped. Send it again.','Se cortó la línea. Envíalo otra vez.'),'host');if($('#typing'))$('#typing').textContent='';QUIET=Date.now()+12000;TALK=false}
 /* support chat */
@@ -372,7 +375,7 @@ function toggleCS(o){$('#cs').classList.toggle('on',o);if(o){ga('chat_open');ren
 function renderCS(){if(!CH.length)CH.push({r:'assistant',t:t("Hi, I'm Iris from Mono. How can I help?",'Hola, soy Iris, de Mono. ¿En qué te ayudo?')});
  $('#cm').innerHTML=CH.map(m=>`<div class="mg ${m.r=='user'?'u':''}">${esc(m.t)}</div>`).join('')+(WAIT?'<div class="mg">…</div>':'');
  $('#cq').innerHTML=CH.length<2?[t('Where is my order?','¿Dónde está mi pedido?'),t('I want to return it','Quiero devolverlo'),t('How does the duel work?','¿Cómo funciona el duelo?')].map(q=>`<button type="button" onclick="sendCS(this.textContent)">${q}</button>`).join(''):'';$('#cm').scrollTop=1e9;put('chat',CH.slice(-20))}
-const ctx=()=>{const p=hero();return`Customer: ${S.addrs[S.ai].n}. Today's object: ${p.b} ${p.n}, ${priceAt(p,backers())} USD, ${backers()} backers. Group tiers: ${tiers(p).map(x=>x[0]+' backers = '+x[1]).join(', ')}. One unit per person per day.\nOrders:\n`+(S.orders.slice(0,4).map(o=>`- ${o.id}: ${o.n}, unit ${o.unit}, ${o.price} USD, ${STG[stage(o)][0]}`).join('\n')||'none yet')};
+const ctx=()=>{const p=hero();return`RULES: Mono is a simulated store where a NEW object replaces the previous one EVERY MINUTE (7 categories rotate in order). Group price tiers and backer counts restart each minute. One unit per person per minute. The duel picks the NEXT minute's object (4 contenders, 3 duels). Objects never last 24 hours and nothing changes at midnight. Seconds left for the current object: ${toNext()}. Customer: ${S.addrs[S.ai].n}. Current object: ${p.b} ${p.n}, ${priceAt(p,backers())} USD, ${backers()} backers. Group tiers: ${tiers(p).map(x=>x[0]+' backers = '+x[1]).join(', ')}.\nOrders:\n`+(S.orders.slice(0,4).map(o=>`- ${o.id}: ${o.n}, unit ${o.unit}, ${o.price} USD, ${STG[stage(o)][0]}`).join('\n')||'none yet')};
 async function sendCS(tx){tx=(tx||'').trim();if(!tx||WAIT)return;$('#ci').value='';CH.push({r:'user',t:tx});WAIT=true;renderCS();ga('chat_message');
  const j=await api('/chat',{messages:CH.slice(-12).map(m=>({role:m.r,content:m.t})),context:ctx(),lang:LANG});WAIT=false;CH.push({r:'assistant',t:j?.reply||t('I lost the connection. Send it again in a moment.','He perdido la conexión. Envíalo de nuevo en un momento.')});renderCS()}
 function chatOrder(id){closeS();toggleCS(true);sendCS(t('I have a question about order ','Tengo una duda sobre el pedido ')+id)}
@@ -381,22 +384,25 @@ function chatOrder(id){closeS();toggleCS(true);sendCS(t('I have a question about
 const isPhone=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function wa(txt){const q=encodeURIComponent(txt);if(isPhone())location.href='https://wa.me/?text='+q;else window.open('https://web.whatsapp.com/send?text='+q,'_blank','noopener')}
 function shareWA(id){const p=id!=null?find(id):hero();ga('share',{method:'whatsapp',item_name:p.n});
- const head=id!=null?t("My champion for tomorrow on Mono:",'Mi campeón de mañana en Mono:'):t("Today's one object on Mono:",'El único objeto de hoy en Mono:');
+ const head=id!=null?t("My champion for the next minute on Mono:",'Mi campeón del próximo minuto en Mono:'):t("On Mono right now (this minute only):",'Ahora en Mono (solo este minuto):');
  wa(`${head}\n${p.b} ${nm(p)}\n${URL_APP}${p.id<100000?'?p='+p.id:''}`)}
-function peek(p){openS(`<h2>${esc(nm(p))}</h2><div class="plate">${ph(p)}</div><p style="margin-top:12px"><b>${esc(p.b)}</b>. ${esc(ds(p))}.</p><p>${L(SLOTS[p.s].c)}, ${money(p.p)}</p><button type="button" class="btn" style="margin-top:14px" onclick="closeS()">${t("See today's object",'Ver el objeto de hoy')}</button>`);hydrate()}
+function peek(p){openS(`<h2>${esc(nm(p))}</h2><div class="plate">${ph(p)}</div><p style="margin-top:12px"><b>${esc(p.b)}</b>. ${esc(ds(p))}.</p><p>${L(SLOTS[p.s].c)}, ${money(p.p)}</p><button type="button" class="btn" style="margin-top:14px" onclick="closeS()">${t('See the current object','Ver el objeto actual')}</button>`);hydrate()}
 const NEWS=[['Rest of World','https://restofworld.org/2026/south-korea-shopping-trend/'],['NerdWallet','https://www.nerdwallet.com/finance/news/dopamine-sites'],['QUT (Australia)','https://www.qut.edu.au/news/realfocus/why-people-are-ordering-fake-food-and-fashion-deliveries-on-free-dopamine-apps'],['ConsumerAffairs','https://www.consumeraffairs.com/news/shop-all-you-want-spend-absolutely-nothing-the-new-fake-shopping-trend-102126.html']];
-function openHelp(){ga('help_open');openS(`<div class="help"><h2>${t('One object. One day.','Un objeto. Un día.')}</h2>
-<p>${t('Mono swaps endless shelves for a single curated object every 24 hours.','Mono cambia las estanterías infinitas por un solo objeto elegido cada 24 horas.')}</p>
+function shareApp(){wa(t('One object every minute, chosen by duel. Try Mono (all simulated):','Un objeto cada minuto, elegido por duelo. Prueba Mono (todo simulado):')+'\n'+URL_APP)}
+function openHelp(){ga('help_open');openS(`<div class="help"><h2>${t('One object. One minute.','Un objeto. Un minuto.')}</h2>
+<p>${t('Mono swaps endless shelves for a single curated object that changes every 60 seconds.','Mono cambia las estanterías infinitas por un solo objeto elegido que cambia cada 60 segundos.')}</p>
 <h3>${t('How it works','Cómo funciona')}</h3><ul>
-<li>${t('Each weekday has its own kind of object.','Cada día de la semana tiene su tipo de objeto.')}</li>
-<li>${t('The more backers, the lower the price: it drops at 500 and again at 1,000.','Cuantos más compradores, menor precio: baja al llegar a 500 y otra vez a 1.000.')}</li>
-<li>${t('Commit to one unit and print your numbered receipt.','Reserva una unidad e imprime tu ticket numerado.')}</li>
-<li>${t("Play tomorrow's duel: your champion takes your storefront at midnight.",'Juega el duelo de mañana: tu campeón ocupa tu escaparate a medianoche.')}</li></ul>
+<li>${t('Every minute a new object takes over the screen. Seven kinds rotate in order: the strip at the top shows which one is on.','Cada minuto un objeto nuevo ocupa la pantalla. Siete tipos rotan en orden: la franja de arriba muestra cuál está en escena.')}</li>
+<li>${t('The clock and the thin line under it count down to the next object. At zero, this one is gone.','El reloj y la línea fina de debajo cuentan atrás hasta el próximo objeto. Al llegar a cero, este desaparece.')}</li>
+<li>${t('The more backers in the minute, the lower the price: it drops at 500 and again at 1,000. The count starts over with every object.','Cuantos más compradores en el minuto, menor precio: baja al llegar a 500 y otra vez a 1.000. La cuenta empieza de nuevo con cada objeto.')}</li>
+<li>${t('Commit to one unit per object and print your numbered receipt. Your receipts keep the time of each purchase.','Reserva una unidad por objeto e imprime tu ticket numerado. Tus tickets guardan la hora de cada compra.')}</li>
+<li>${t("Play the next minute's duel: four contenders, three quick duels. Your champion takes the screen when the clock hits zero.",'Juega el duelo del próximo minuto: cuatro candidatos, tres duelos rápidos. Tu campeón ocupa la pantalla cuando el reloj llega a cero.')}</li>
+<li>${t('If you skip the duel, the crowd picks for you.','Si no juegas el duelo, elige el público por ti.')}</li></ul>
 <h3>${t('Dopamine shopping','Dopamine shopping')}</h3>
 <p>${t('A trend born in South Korea: enjoy the browsing, the choosing and the checkout while your wallet stays full. Everything here is simulated: objects, backers, votes, prices and orders. Free to play.','Una tendencia nacida en Corea del Sur: disfruta de mirar, elegir y pagar mientras tu cartera sigue llena. Aquí todo es simulado: objetos, compradores, votos, precios y pedidos. Es gratis.')}</p>
 <p>${t('Photos come from','Las fotos vienen de')} <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. ${t('A photo can be a close relative of the object.','Una foto puede ser de un objeto parecido.')}</p>
 <h3>${t('In the news','En las noticias')}</h3><ul>${NEWS.map(n=>`<li><a href="${n[1]}" target="_blank" rel="noopener noreferrer">${n[0]}</a></li>`).join('')}</ul>
-<button type="button" class="btn" style="width:100%;margin-top:14px" onclick="wa(t('One object a day, chosen by duel. Try Mono (all simulated):','Un objeto al día, elegido por duelo. Prueba Mono (todo simulado):')+'\\n'+URL_APP)">${t('Share Mono on WhatsApp','Compartir Mono por WhatsApp')}</button>
+<button type="button" class="btn" style="width:100%;margin-top:14px" onclick="shareApp()">${t('Share Mono on WhatsApp','Compartir Mono por WhatsApp')}</button>
 <p style="text-align:center">${t('Created by','Creado por')} <a href="https://easylandx.github.io/" target="_blank" rel="noopener noreferrer">EasyLandX</a></p></div>`)}
 function exportCat(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,products:ALL()},null,1)],{type:'application/json'}));a.download='products.json';a.click();toast(ALL().length+t(' objects exported',' objetos exportados'))}
 function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e.h);e.h=setTimeout(()=>e.style.display='none',2600)}
@@ -404,15 +410,20 @@ function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';cl
 /* ---------- render ---------- */
 let DAY='';
 function headUpd(){$('#rcb').textContent=t('Receipts','Tickets')+' ('+S.orders.length+')';$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==LANG));$('#hb').setAttribute('aria-label',t('Help','Ayuda'))}
-function render(){DAY=today().key;document.documentElement.lang=LANG;weekH();headUpd();
+function render(){DAY=cur().key;document.documentElement.lang=LANG;document.title='Mono · '+nm(hero());weekH();headUpd();
  $('#main').innerHTML=heroH()+`<section class="arena" id="duel">${arenaH()}</section>`;
  $('#foot').innerHTML=`<div class="row"><button type="button" class="link" onclick="toggleCS(true)">${t('Customer service','Atención al cliente')}</button><button type="button" class="link" onclick="openHelp()">${t('How Mono works','Cómo funciona Mono')}</button><button type="button" class="link" onclick="exportCat()">${t('Export products.json','Exportar products.json')}</button>${INST?`<button type="button" class="link" onclick="install()">${t('Install app','Instalar la app')}</button>`:''}<span>Instagram: @mono.oneobject</span></div><p class="fine">${t('Mono is a simulated store: objects, brands, backers, votes, orders and the Instagram handle are invented. Everything is free to play.','Mono es una tienda simulada: objetos, marcas, compradores, votos, pedidos y el usuario de Instagram son inventados. Todo es gratis.')}</p>`;
  $('#csn').textContent=t('Iris, Mono support','Iris, soporte de Mono');$('#csd').textContent=t('Demo: simulated agent powered by AI','Demo: agente simulado con IA');$('#ci').placeholder=t('Your message','Tu mensaje');$('#css').textContent=t('Send','Enviar');
  $('#csx').setAttribute('aria-label',t('Close','Cerrar'));$('#csr').setAttribute('aria-label',t('New chat','Nueva conversación'));
  groupUpd();hydrate();swipe();const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
 function setLang(l){if(l==LANG)return;LANG=l;put('lang',l);if(CH.length<=1)CH=[];LOG.length=0;closeS();render();if($('#cs').classList.contains('on'))renderCS();ga('language_change',{language:l})}
-let TK=0;
-function tick(){if(today().key!=DAY){LOG.length=0;closeS();render();return}$$('.clock-t').forEach(e=>e.textContent=hms(toMidnight()));if(++TK%5==0){const o=$('#ords');if(o)o.innerHTML=ordersH()}if(TK%15==0)groupUpd()}
+let TK=0,PF='';
+function prefetch(){const pre=p=>p&&getImg(p).then(m=>{if(m){const i=new Image();i.referrerPolicy='no-referrer';i.src=m.u}});pre(heroFor(nxt()));bracket().ids.forEach(i=>pre(find(i)))}
+function onMinute(){LOG.length=0;if(SK=='checkout'){closeS();toast(t('A new object just took over. Your checkout was closed.','Ha entrado un objeto nuevo. Se cerró tu pedido.'))}render()}
+function tick(){const c=cur();if(c.key!=DAY){onMinute();return}
+ $$('.clock-t').forEach(e=>e.textContent=ms(toNext()));const mb=$('#mb');if(mb)mb.style.width=(Date.now()%MIN)/600+'%';
+ if(toNext()<=20&&PF!=c.key){PF=c.key;prefetch()}
+ if(++TK%5==0){const o=$('#ords');if(o)o.innerHTML=ordersH()}groupUpd()}
 
 /* ---------- PWA ---------- */
 let INST=null;
